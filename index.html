@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Gym: Deadlock for Dota players</title>
+<meta name="description" content="Free trainer that teaches Valve's Deadlock to Dota 2 players. Skip the MOBA basics: learn souls, orbs, objectives, items and all 44 heroes through short lessons and quizzes with Dota comparisons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#111a19,#eef3f1);--mute:light-dark(#566664,#9fb3af);--line:light-dark(#dde6e4,#22332f);--card:light-dark(#f2f6f5,#13221f);--deep:#0d3b36;--soul:light-dark(#0f8f7a,#47d9bb);--glow:#5ee6c8;--wpn:light-dark(#c8701a,#f0a04b);--vit:light-dark(#2e8b3a,#62c66e);--spi:light-dark(#7c47c9,#b78af2);--ok:light-dark(#0a7d3c,#3fd283);--bad:light-dark(#c62828,#ff6b6b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:600 16px Inter,sans-serif}
+button{border:0;border-radius:12px;min-height:44px;padding:10px 18px;cursor:pointer;color:inherit;background:var(--card)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+.pri{background:var(--soul);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+header a{color:#fff;text-decoration:none}
+.logo{font:700 22px Oswald,sans-serif;display:flex;gap:10px;align-items:center;background:none;padding:0;color:#fff}
+.pill{background:var(--glow);color:#06201c;font-weight:600;font-size:14px;border-radius:99px;padding:4px 12px;white-space:nowrap}
+</style>
+<header><div class="wrap"><button class="logo" id="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#5ee6c8"/><circle cx="13" cy="13" r="5" fill="#0d3b36"/></svg>Soul Gym</button><span class="pill" id="xp">0 souls earned</span></div></header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:26px 0 36px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(36px,7vw,52px)}
+.hero p{color:#cfe9e3;max-width:52ch;margin:14px 0 22px}
+.go{background:var(--glow);color:#06201c;font-size:18px;padding:14px 26px}
+.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.map{width:100%;height:auto}
+@media(max-width:640px){.hgrid{grid-template-columns:1fr}.map{max-width:280px}}
+.fine{font-size:13px;color:#9fd6ca;margin-top:16px}
+</style>
+<main id="home">
+<section class="hero"><div class="wrap hgrid">
+<div>
+<h1>Deadlock, taught to Dota players.</h1>
+<p>You already know last hits, wave control and item timings. Soul Gym skips all that and teaches what's actually different in Deadlock, with a Dota comparison for every idea. Short lessons, quick quizzes, free.</p>
+<div class="btns"><button class="go" id="goBtn">Take the 2-minute placement test</button><button class="ghost" id="skipBtn">Browse lessons</button></div>
+<p class="fine">Fan-made and free. Not affiliated with Valve. Facts checked 21 Dec 2026 against the 26 Nov 2026 gameplay update.</p>
+</div>
+<svg class="map" viewBox="0 0 300 300" role="img" aria-label="Diagram of Deadlock's three lanes between two bases, with a soul orb in the middle">
+<rect x="10" y="10" width="280" height="280" rx="24" fill="#0f4a43"/>
+<path d="M60 250 C60 150 60 100 150 60" stroke="#e9c46a" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M60 250 L240 50" stroke="#5aa9e6" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M60 250 C150 240 230 220 240 50" stroke="#62c66e" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="250" r="22" fill="#47d9bb"/><circle cx="240" cy="50" r="22" fill="#ff8a65"/>
+<circle cx="150" cy="150" r="13" fill="#5ee6c8" stroke="#fff" stroke-width="3"/>
+<text x="60" y="290" fill="#cfe9e3" font-size="13" text-anchor="middle" font-family="Inter">Your base</text>
+<text x="240" y="24" fill="#cfe9e3" font-size="13" text-anchor="middle" font-family="Inter">Enemy base</text>
+</svg>
+</div></section>
+
+<style>
+.sec{padding-block:30px 6px}
+.sec h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.dom{margin-bottom:28px}.dom h3{font-size:24px;margin-bottom:4px}.dom>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 90px 64px;gap:10px;align-items:center;width:100%;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;text-align:start;font-weight:500}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--soul)}
+.st{font-size:13px;color:var(--mute);text-align:end}.st.m{color:var(--ok);font-weight:600}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.hb{text-align:start;font-size:14px;line-height:1.25;padding:10px 12px;display:grid;gap:4px;border:1px solid var(--line);background:var(--bg)}
+.hb small{color:var(--mute);font-weight:500;font-size:12px}
+.hb.done{border-color:var(--soul)}
+</style>
+<section class="sec wrap" id="topics"></section>
+
+<style>
+.pro{background:var(--deep);color:#fff;margin-top:30px;padding:34px 0}
+.pro h2{font-size:32px}.pro p{color:#cfe9e3;max-width:60ch}
+.pro ul{color:#cfe9e3;padding-left:20px}
+.pro form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pro input{flex:1 1 220px;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-weight:500}
+.pro .msg{color:var(--glow);font-weight:600;margin-top:10px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px}
+</style>
+<section class="pro" id="pro"><div class="wrap">
+<h2>Soul Gym Pro is coming.</h2>
+<p>Everything here stays free. Pro adds:</p>
+<ul><li>Matchup drills: how to lane against each hero</li><li>Build trainer: pick items for a scenario and get graded</li><li>Patch-day updates within 48 hours of every Deadlock patch</li></ul>
+<form id="proF" action="KIT_FORM_ACTION" method="post" target="_blank"><input type="email" name="email_address" id="proE" placeholder="you@email.com" required aria-label="Email address"><button class="go" id="proB">Get early access</button></form>
+<p class="msg hide" id="proM">You're on the list. Check your inbox to confirm.</p>
+</div></section>
+<footer><div class="wrap">Soul Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock is a trademark of Valve Corporation. Your progress is saved in this browser only.</div></footer>
+</main>
+
+<style>
+.view{padding-block:24px 50px}
+.back{background:none;padding:8px 0;color:var(--soul)}
+.view h2{font-size:clamp(28px,6vw,40px);margin:8px 0 14px}
+.fact{font-size:17px;max-width:65ch}
+.dota{background:var(--card);border-left:4px solid var(--soul);border-radius:10px;padding:12px 16px;margin:16px 0;max-width:65ch}
+.dota b{display:block;font-size:13px;color:var(--soul)}
+.abil{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.abil li{background:var(--card);border-radius:10px;padding:10px 14px}
+.q{font-size:19px;font-weight:600;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--card)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.prog{font-size:14px;color:var(--mute)}
+</style>
+<main id="view" class="view wrap hide"></main>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const HB=Object.fromEntries(H.map(h=>[h.id,h]));
+const CAT_OF={};Object.entries(IT).forEach(([c,ts])=>ts.forEach((l,t)=>l.forEach(n=>CAT_OF[n]={c,cost:TIERS[t],tier:t+1})));
+const DOMS={Game:'Souls, lanes and objectives: how a match is won.',Items:'Weapon, vitality and spirit: what to buy and why.',Builds:'Which items suit which heroes, and how to counter.',Heroes:'All 44 heroes and their four abilities.'};
+const DOTA={
+souls:'Gold and XP rolled into one currency. Your soul total is your level.',
+orbs:'The last hit and deny, but on a delay: the trooper dies, then you shoot the floating orb. Green orb = confirm, orange orb = deny.',
+sharing:'Like Dota\'s shared XP radius, except it applies to the money too.',
+haunted:'Like unreliable gold, with a twist: the jungle souls you lose on death drop as a bag anyone can grab.',
+boons:'Levels and stat gains, but they come from souls, not a separate XP bar. Ability points work like skill points.',
+map:'Three lanes like Dota, but with ziplines over each lane and paired teleporters instead of TPs.',
+objectives:'Guardian ≈ tier 1 tower, Walker ≈ a tier 2 that walks and fights back, Base Guardians and Shrines ≈ high-ground defences.',
+patron:'The Ancient, but in two phases. Phase 2 only takes damage from inside its pit.',
+urn:'No Dota equivalent. Think of carrying a flag in capture-the-flag that pays your team on delivery.',
+rift:'Closest thing is a Tormentor fight, but it is king-of-the-hill: you must hold the circle alone.',
+midboss:'Roshan. The Rejuvenator crystals are a team-wide Aegis that lasts 3 minutes.',
+jungle:'Neutral camps, plus crates (like bounty runes you shoot open) and Sinner\'s Sacrifice for permanent buffs.',
+comeback:'Like Dota\'s catch-up bounties and comeback gold, applied more broadly.',
+itemcats:'Weapon ≈ right-click items, Spirit ≈ spell amp and cooldown items, Vitality ≈ HP, armour and magic resist.',
+tiers:'Unlike Dota, prices are flat by tier, so an item\'s cost tells you its power level at a glance.',
+actives:'Same idea as Dota actives: hold them for the moment that matters.',
+sustain:'Healbane and Toxic Bullets play the role of Spirit Vessel and Shiva\'s anti-heal.',
+resists:'Bullet resist ≈ armour, spirit resist ≈ magic resist. Shredders ≈ Desolator and Veil-style reductions.',
+cc:'Debuff Reducer ≈ status resistance, Unstoppable ≈ BKB.',
+cooldowns:'Refresher ≈ Refresher Orb. Echo Shard is a one-ability refresh.',
+scaling:'Like right-click carries vs nukers, but most heroes can lean either way with items.',
+roles:'Frontliner ≈ offlane tank, assassin ≈ ganker or mid, support ≈ healer support. With 6 players, roles are looser.',
+counters:'The same counter-building habit you have in Dota, with Deadlock item names.',
+herofit:'Read the kit before buying, exactly as you would in Dota.'};
+
+let S={done:{},xp:0,placed:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('soulgym')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('soulgym',JSON.stringify(S))}catch(e){}$('xp').textContent=S.xp.toLocaleString()+' souls earned'};
+
+const LESSONS=[...G.map(c=>({id:c.id,dom:c.dom,name:c.name,f:c.f})),...H.map(h=>({id:'h_'+h.id,dom:'Heroes',name:h.name,hero:h.id}))];
+const byId=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const pickN=(a,n,not=[])=>a.filter(x=>!not.includes(x)).sort(()=>Math.random()-.5).slice(0,n);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const mk=(question,right,wrong,explanation)=>({question,options:[right,...wrong],answer:0,explanation});
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+function heroQ(h,t){
+  const k=Math.floor(Math.random()*4),o=pickN(H,3,[h]);
+  if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`);
+  if(t===1)return mk(`What does ${h.name}'s ${h.ab[k][0]} do?`,cap(h.ab[k][1]),o.map(x=>cap(rnd(x.ab)[1])),`**${h.ab[k][0]}**: ${h.ab[k][1]}.`);
+  return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`);
+}
+function itemQ(n,t){
+  const m=CAT_OF[n];
+  if(t===0)return mk(`What does ${n} cost?`,m.cost.toLocaleString()+' souls',TIERS.filter(x=>x!==m.cost).map(x=>x.toLocaleString()+' souls'),`${n} is a tier ${m.tier} ${m.c} item: ${m.cost.toLocaleString()} souls. Tiers go 800, 1,600, 3,200, 6,400.`);
+  if(t===1&&ID[n])return mk(`What does ${n} do?`,cap(ID[n]),pickN(Object.keys(ID),3,[n]).map(x=>cap(ID[x])),`**${n}**: ${ID[n]}.`);
+  return mk(`Which category is ${n} in?`,m.c,['Weapon','Vitality','Spirit','Movement'].filter(x=>x!==m.c).slice(0,3),`${n} is a ${m.c} item.`);
+}
+function questions(l){
+  if(l.hero){const h=HB[l.hero];return [0,1,2].map(t=>heroQ(h,t))}
+  const named=Object.keys(CAT_OF).filter(n=>l.f.includes(n));
+  const qs=P.filter(p=>p[0]===l.dom).map(p=>({question:p[2],options:p[3],answer:p[4],explanation:'',rel:true}));
+  const out=[];
+  const fromP=qs.filter(q=>q.question.toLowerCase().split(' ').some(w=>w.length>5&&l.f.toLowerCase().includes(w)));
+  if(fromP.length)out.push(rnd(fromP));
+  const pool=named.length?named:Object.keys(CAT_OF);
+  while(out.length<3)out.push(itemQ(rnd(pool),out.length%3));
+  return out;
+}
+
+function home(){
+  $('view').classList.add('hide');$('home').classList.remove('hide');
+  const dom=d=>{const ls=LESSONS.filter(l=>l.dom===d);const n=ls.filter(l=>S.done[l.id]).length;
+    if(d==='Heroes')return `<div class="dom"><h3>Heroes</h3><p>${DOMS[d]} ${n}/${ls.length} done.</p><div class="roster">${ls.map(l=>{const h=HB[l.hero];return `<button class="hb ${S.done[l.id]?'done':''}" data-l="${l.id}">${esc(h.name)}<small>${esc(h.role)} · ${esc(h.style)}</small></button>`}).join('')}</div></div>`;
+    return `<div class="dom"><h3>${d}</h3><p>${DOMS[d]}</p>${ls.map(l=>{const s=S.done[l.id];return `<button class="row" data-l="${l.id}"><span>${esc(l.name)}</span><span class="bar"><i style="width:${s?100:0}%"></i></span><span class="st ${s?'m':''}">${s?s+'/3':'New'}</span></button>`}).join('')}</div>`};
+  $('topics').innerHTML=`<h2>Lessons</h2><p class="sub">Each lesson is one idea, a Dota comparison and three quick questions. About two minutes each.</p>${['Game','Items','Builds','Heroes'].map(dom).join('')}`;
+  save();
+}
+
+let cur=null;
+function lesson(id){
+  const l=byId[id];if(!l)return home();
+  $('home').classList.add('hide');$('view').classList.remove('hide');scrollTo(0,0);
+  let body;
+  if(l.hero){const h=HB[l.hero];
+    body=`<p class="fact">${esc(h.blurb)} ${esc(h.role)} hero, usually built ${h.style==='Gun'?'around Weapon items':h.style==='Spirit'?'around Spirit items':'as a hybrid of Weapon and Spirit items'}.</p>
+<ul class="abil">${h.ab.map((a,i)=>`<li><b>${i+1}${i===3?' (ultimate)':''}. ${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul>
+<p class="fact">Common early picks: ${h.items.map(esc).join(', ')}.</p>`;
+  }else{
+    body=`<p class="fact">${esc(l.f)}</p>${DOTA[l.id]?`<div class="dota"><b>In Dota terms</b>${esc(DOTA[l.id])}</div>`:''}`;
+  }
+  cur={l,qs:questions(l),i:0,ok:0};
+  $('view').innerHTML=`<button class="back" data-a="home">← All lessons</button><p class="prog">${esc(l.dom)}</p><h2>${esc(l.name)}</h2>${body}<div class="acts"><button class="pri" data-a="quiz">Test me (3 questions)</button></div><div id="quiz"></div>`;
+}
+function ask(){
+  const q=cur.qs[cur.i];
+  const ord=q.options.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);cur.ord=ord;cur.answered=false;
+  $('quiz').innerHTML=`<p class="prog">Question ${cur.i+1} of ${cur.qs.length}</p><p class="q">${esc(q.question)}</p><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${k}">${esc(o.t)}</button>`).join('')}</div><div id="after"></div>`;
+  $('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pick(k){
+  if(cur.answered)return;cur.answered=true;
+  const q=cur.qs[cur.i],ok=cur.ord[k].i===q.answer;if(ok){cur.ok++;S.xp+=50}
+  document.querySelectorAll('[data-o]').forEach(b=>{const o=cur.ord[+b.dataset.o];b.disabled=true;if(o.i===q.answer)b.classList.add('ok');else if(+b.dataset.o===k)b.classList.add('no')});
+  const last=cur.i===cur.qs.length-1;
+  if(last&&!cur.place){S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.ok);save()}
+  $('after').innerHTML=`<div class="fb"><b>${ok?'Correct.':'Not quite.'}</b> ${md(q.explanation||'The answer is '+q.options[q.answer]+'.')}</div><div class="acts">${last?`<button class="pri" data-a="next">Next lesson</button><button data-a="home">All lessons</button>`:`<button class="pri" data-a="more">Next question</button>`}</div>`;
+}
+function nextLesson(){const i=LESSONS.indexOf(cur.l);const n=LESSONS.slice(i+1).find(l=>!S.done[l.id])||LESSONS.find(l=>!S.done[l.id]);n?lesson(n.id):home()}
+
+function placement(){
+  $('home').classList.add('hide');$('view').classList.remove('hide');scrollTo(0,0);
+  cur={l:{id:'_place',dom:'Placement',name:'Placement test'},qs:P.map(p=>({question:p[2],options:p[3],answer:p[4],explanation:'',dom:p[0]})),i:0,ok:0,place:true,miss:{}};
+  $('view').innerHTML=`<button class="back" data-a="home">← Back</button><h2>Placement test</h2><p class="fact">12 questions across the game, items, heroes and builds. Guess freely: it just tells us where to start you.</p><div id="quiz"></div>`;
+  ask();
+}
+function placeDone(){
+  const weak=Object.entries(cur.miss).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  S.placed=true;save();
+  const start=LESSONS.find(l=>l.dom===(weak[0]||'Game')&&!S.done[l.id])||LESSONS[0];
+  $('quiz').innerHTML=`<div class="fb"><b>You scored ${cur.ok}/12.</b> ${weak.length?`Your weakest area is ${esc(weak[0])}, so start there.`:'Perfect score. Jump into the heroes.'}</div><div class="acts"><button class="pri" data-l="${start.id}">Start: ${esc(start.name)}</button><button data-a="home">See all lessons</button></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l)return lesson(b.dataset.l);
+  if(b.dataset.o!==undefined){
+    if(cur.place){if(cur.answered)return;const k=+b.dataset.o,q=cur.qs[cur.i];pick(k);if(cur.ord[k].i!==q.answer)cur.miss[q.dom]=(cur.miss[q.dom]||0)+1;
+      const last=cur.i===cur.qs.length-1;$('after').querySelector('.acts').innerHTML=last?'<button class="pri" data-a="placed">See my result</button>':'<button class="pri" data-a="more">Next question</button>';return}
+    return pick(+b.dataset.o);
+  }
+  const a=b.dataset.a;
+  if(a==='home')return home();
+  if(a==='quiz')return ask();
+  if(a==='more'){cur.i++;return ask()}
+  if(a==='next')return nextLesson();
+  if(a==='placed')return placeDone();
+});
+$('logo').onclick=home;
+$('goBtn').onclick=placement;
+$('skipBtn').onclick=()=>$('topics').scrollIntoView({behavior:'smooth'});
+$('proF').addEventListener('submit',e=>{
+  if($('proF').getAttribute('action').startsWith('KIT_')){e.preventDefault();$('proM').textContent='Signups open very soon.';$('proM').classList.remove('hide');return}
+  setTimeout(()=>{$('proM').classList.remove('hide');$('proF').reset()},300);
+});
+home();
+}
+</script>
+</body>
+</html>
