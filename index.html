@@ -134,7 +134,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--brass)}
 .hc{padding:0;background:var(--card);border:1px solid var(--line);text-align:start;position:relative;--cut:10px}
 .hc:hover{border-color:var(--line2);background:var(--card2)}
 .hc img{width:100%;aspect-ratio:280/330;object-fit:cover;object-position:top}
-.hc .nm{padding:8px 10px 0;font:800 20px/1 var(--d)}
+.hc .nm{padding:8px 10px 10px;font:800 20px/1 var(--d)}
 .hc small{display:block;padding:3px 10px 10px;font:italic 400 14px var(--s);color:var(--mute)}
 .hc.done{border-color:var(--soul2)}
 .hc .ok{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:var(--soul);color:#0e2621;display:grid;place-items:center;font:800 13px var(--t)}
@@ -211,6 +211,34 @@ h3.sub{font-size:34px;margin:34px 0 10px}
 @media(max-width:560px){.banner{min-height:470px}.banner img.por{right:50%;transform:translateX(50%);height:58%;top:3%;bottom:auto}.banner::after{background:linear-gradient(0deg,rgba(21,23,28,.98) 30%,rgba(21,23,28,0) 62%)}}
 .hc img{background:#20232a 70% center/cover no-repeat}
 .mini img{object-position:center 15%}
+/* sound + soul fx */
+.snd{background:none;border:0;min-height:40px;width:40px;padding:0;color:var(--mute);display:grid;place-items:center}
+.snd:hover{color:var(--ink)}.snd .x{display:none}.snd.off .x{display:inline}.snd.off .w{display:none}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.orb{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4fffb 0 18%,#9ff2dd 40%,#2fb89c 70%,rgba(47,184,156,0) 72%);box-shadow:0 0 18px 6px rgba(127,216,196,.55),0 0 40px 14px rgba(127,216,196,.25)}
+.ring2{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid rgba(190,255,238,.9);box-shadow:0 0 16px rgba(127,216,196,.8)}
+.wisp{position:fixed;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#dffff6;box-shadow:0 0 10px 3px rgba(127,216,196,.8)}
+.lvl.gain b{animation:gain .45s ease}
+@keyframes gain{40%{transform:scale(1.35);box-shadow:0 0 26px rgba(127,216,196,.9)}}
+.opt.ok{animation:okflash .5s ease}
+@keyframes okflash{30%{box-shadow:0 0 0 2px var(--ok),0 0 26px rgba(111,207,143,.45)}}
+.opt.no{animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+/* live meta */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+.mcol h4{font:700 20px var(--t);color:var(--brass);margin:0 0 8px}
+.mrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;text-align:start;padding:6px 8px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);min-height:0}
+.mrow img{grid-row:span 2;width:36px;height:36px;border:1px solid color-mix(in srgb,var(--cat,#fff) 55%,transparent)}
+.mrow .mn{font:700 16px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mp{grid-column:2;font:italic 400 14px var(--s);color:var(--mute)}.mrow .mp b{font-style:normal;color:var(--ink);font-family:var(--t)}
+.mrow .mw{grid-row:1/span 2;grid-column:3;font:700 15px var(--t);color:var(--mute)}.mrow .mw.hi{color:var(--ok)}.mrow .mw.lo{color:var(--bad)}
+.bld{background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.bld summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;gap:2px}
+.bld summary::-webkit-details-marker{display:none}
+.bld .bn{font:800 22px/1.05 var(--d)}.bld .bm{font:italic 400 15px var(--s);color:var(--mute)}
+.bcat{padding:4px 16px 12px}.bcat h5{margin:0 0 6px;font:600 15px var(--t);color:var(--brass)}
+.bcat .it{width:48px;height:48px}
 /* quiz */
 .quiz{margin-top:34px;background:var(--card);border:1px solid var(--line2);padding:26px;--cut:16px}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -277,7 +305,7 @@ dialog::backdrop{background:rgba(8,9,12,.72)}
 <header><div class="wrap">
 <button class="logo" data-go="#/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#5ee6c8"/><circle cx="13" cy="13" r="5" fill="#0d3b36"/></svg>Souls Gym</button>
 <nav id="nav"><a href="#/" data-n="">Learn</a><a href="#/heroes" data-n="heroes">Heroes</a><a href="#/items" data-n="items">Items</a><a href="#/review" data-n="review">Review</a></nav>
-<div class="me"><span class="streak" id="streak"></span><span class="lvl" id="lvl"><b>1</b><span>0 souls</span></span></div>
+<div class="me"><button class="snd" id="snd" aria-label="Turn sound off" title="Sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><span class="streak" id="streak"></span><span class="lvl" id="lvl"><b>1</b><span>0 souls</span></span></div>
 </div></header>
 
 <main id="home"></main>
@@ -397,7 +425,7 @@ function heroQ(h,t){
   const ps=PS[h.id];
   if(t===4&&ps){const oo=o.filter(x=>PS[x.id]);return mk(`Whose game plan is this? "${ps.plan}"`,h.name,oo.map(x=>x.name),`That's how **${h.name}** wins fights.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
   if(t===5&&ps){const right=rnd(ps.counter),wrong=pickN(NEUTRAL,3);return mk(`You're up against ${h.name}. Which item answers their kit best?`,right,wrong,`**${right}**. ${ps.why}`,{src:cimg(h.id),por:1},[iimg(right),...wrong.map(iimg)])}
-  if(t===6&&ps?.dota){const dn=ps.dota.split(':')[0],oo=o.filter(x=>!PS[x.id]?.dota||PS[x.id].dota.split(':')[0]!==dn);return mk(`Which Deadlock hero feels most like Dota's ${dn}?`,h.name,oo.map(x=>x.name),`**${h.name}**. ${ps.dota.split(':').slice(1).join(':').trim().replace(/^./,c=>c.toUpperCase())}.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
+  if(t===6&&ps?.dota){const [ab,dh,txt]=ps.dota.split('|'),oo=o.filter(x=>!(PS[x.id]?.dota||'').startsWith(ab+'|'));return mk(`Which hero has an ability that works like ${dh}'s ${ab}?`,h.name,oo.map(x=>x.name),`**${h.name}**. ${txt}.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
   return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`,null,[cimg(h.id),...o.map(x=>cimg(x.id))]);
 }
 function itemQ(n,t){
@@ -443,7 +471,7 @@ function lcard(l){
 }
 function hcard(h,extra=''){
   const s=S.done['h_'+h.id],mine=(S.prof?.pool||[]).includes(h.id);
-  return `<button class="hc ${s!==undefined?'done':''} ${extra}" data-go="#/lesson/h_${h.id}" data-h="${h.id}"><img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)">${mine?'<span class="star">Main</span>':''}${s!==undefined?'<span class="ok">✓</span>':''}<div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`;
+  return `<button class="hc ${s!==undefined?'done':''} ${extra}" data-go="#/lesson/h_${h.id}" data-h="${h.id}"><img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)">${mine?'<span class="star">Main</span>':''}${s!==undefined?'<span class="ok">✓</span>':''}<div class="nm">${esc(h.name)}</div></button>`;
 }
 
 function home(){
@@ -462,7 +490,7 @@ function home(){
 <div class="btns">${S.prof?`<button class="go" data-go="${nx?'#/lesson/'+nx.id:'#/heroes'}">Continue learning</button><button class="sec2" data-go="#/start">Redo my setup</button>`:`<button class="go" data-go="#/start">Build my learning path</button><button class="sec2" data-go="#lessons">Browse lessons</button>`}</div>
 <p class="fine">Free, fan-made and not affiliated with Valve. Checked against the game files and the 26 November 2026 update.</p>
 </div>
-<figure class="frame cut"><div class="stage cut" style="background-image:url(img/bg/${feat}.webp)"><img src="${cimg(feat)}" alt="${esc(HB[feat].name)}"></div><figcaption>${esc(HB[feat].name)}<small>${pool.length?'Your main':esc(HB[feat].role)}</small></figcaption></figure>
+<figure class="frame cut"><div class="stage cut" style="background-image:url(img/bg/${feat}.webp)"><img src="${cimg(feat)}" alt="${esc(HB[feat].name)}"></div><figcaption>${esc(HB[feat].name)}<small>${pool.length?'Your main':'Featured hero'}</small></figcaption></figure>
 </div></section>
 ${panel}
 <div id="lessons"></div>
@@ -487,7 +515,7 @@ ${['Game','Items','Builds'].map(dom).join('')}
 function heroes(f='all'){
   show('view');
   const pool=S.prof?.pool||[];
-  const F={all:['All',()=>true],mine:['My heroes',h=>pool.includes(h.id)],Melee:['Melee',h=>h.role==='Melee'],Assassin:['Assassin',h=>h.role==='Assassin'],Ranged:['Ranged',h=>h.role==='Ranged'],'Spirit damage':['Spirit damage',h=>h.role==='Spirit damage'],Support:['Support',h=>h.role==='Support'],todo:['Not done yet',h=>S.done['h_'+h.id]===undefined]};
+  const F={all:['All',()=>true],mine:['My heroes',h=>pool.includes(h.id)],todo:['Not done yet',h=>S.done['h_'+h.id]===undefined],done:['Done',h=>S.done['h_'+h.id]!==undefined]};
   if(!pool.length)delete F.mine;
   $('view').innerHTML=`<div class="shead"><div><h2 class="title" style="margin:6px 0 0">Heroes</h2><p>Tap a hero for their kit, in-game numbers and a 3-question drill.</p></div><span class="count">${H.filter(h=>S.done['h_'+h.id]!==undefined).length}/44<small>done</small></span></div>
 <div class="tabs">${Object.entries(F).map(([k,v])=>`<button class="${k===f?'on':''}" data-hf="${esc(k)}">${v[0]}</button>`).join('')}</div>
@@ -507,7 +535,7 @@ function itemDlg(n){
   const m=CAT_OF[n],d=DET.items?.[n],users=H.filter(h=>h.items.includes(n));
   $('dlg').innerHTML=`<div class="dlg bg-${m.c}" style="position:relative"><button class="x" data-close aria-label="Close">✕</button><div class="dh"><img src="${iimg(n)}" alt=""><div><span class="eyebrow c-${m.c}">${m.c}, tier ${m.tier}</span><h3>${esc(n)}</h3><span class="muted">${m.cost.toLocaleString()} souls</span></div></div>
 <p style="margin:16px 0 8px">${d?d.text.map(gtxt).join('<br>'):esc(cap(ID[n]||''))}</p>${d?.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}
-${users.length?`<p class="muted" style="font-size:14px;margin:14px 0 6px">Early pick for</p><div class="mini">${users.map(h=>`<img src="${cimg(h.id)}" alt="${esc(h.name)}" title="${esc(h.name)}">`).join('')}</div>`:''}
+${users.length?`<p class="muted" style="font-size:14px;margin:14px 0 6px">Suggested for</p><div class="mini">${users.map(h=>`<img src="${cimg(h.id)}" alt="${esc(h.name)}" title="${esc(h.name)}">`).join('')}</div>`:''}
 <div class="acts"><button class="pri" data-qi="${esc(n)}">Quiz me on this</button></div></div>`;
   $('dlg').showModal();
 }
@@ -519,11 +547,12 @@ function lesson(id){
   let body;
   if(l.hero){const h=HB[l.hero];
     const build=h.style==='Gun'?'around Weapon items':h.style==='Spirit'?'around Spirit items':'as a hybrid of Weapon and Spirit items';
-    body=`<div class="banner cut" style="background-image:url(img/bg/${h.id}.webp)"><img class="por" src="${cimg(h.id)}" alt=""><div class="in"><h1>${esc(h.name)}</h1><p>${esc(h.blurb)} Usually built ${build}.</p><div class="chips"><span class="chip">${esc(h.role)}</span><span class="chip">${esc(h.style)} build</span></div></div></div>
-${PS[h.id]?`<h3 class="sub">How to play</h3><p class="fact">${esc(PS[h.id].plan)}</p>${PS[h.id].dota?`<div class="dota"><b>Plays a bit like</b><span>${esc(PS[h.id].dota)}</span></div>`:''}<h3 class="sub">How to beat ${esc(h.name)}</h3><p class="muted" style="margin:0 0 6px">${esc(PS[h.id].why)}</p><div class="irow">${PS[h.id].counter.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m.c}, ${m.cost.toLocaleString()} souls</small></span></button>`}).join('')}</div>`:''}
+    body=`<div class="banner cut" style="background-image:url(img/bg/${h.id}.webp)"><img class="por" src="${cimg(h.id)}" alt=""><div class="in"><h1>${esc(h.name)}</h1><p>${esc(h.blurb)} Usually built ${build}.</p></div></div>
+${PS[h.id]?`<h3 class="sub">How to play</h3><p class="fact">${esc(PS[h.id].plan)}</p>${PS[h.id].dota?`<div class="dota"><b>In Dota terms: ${esc(PS[h.id].dota.split('|')[0])}</b><span>${esc(PS[h.id].dota.split('|')[2])}.</span></div>`:''}<h3 class="sub">How to beat ${esc(h.name)}</h3><p class="muted" style="margin:0 0 6px">${esc(PS[h.id].why)}</p><div class="irow">${PS[h.id].counter.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m.c}, ${m.cost.toLocaleString()} souls</small></span></button>`}).join('')}</div>`:''}
+<div id="meta" class="meta2"></div>
 <h3 class="sub">Abilities</h3><p class="muted" style="margin:0 0 6px;font-size:16px">Tap an ability for its in-game numbers and upgrades.</p>
 <div class="abil">${h.ab.map((a,i)=>{const d=DET.abilities?.[h.id+(i+1)];return `<details class="ab"><summary><img src="${aimg(h.id,i)}" alt=""><div><span class="k">${i===3?'Ultimate':'Ability '+(i+1)}</span><div class="n">${esc(a[0])}</div><div class="d">${esc(cap(a[1]))}</div></div><span class="chev">▾</span></summary><div class="more">${d?`<p>${d.text.map(gtxt).join('<br>')}</p>${d.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}${d.up?.length?`<div class="ups">${d.up.map((u,k)=>`<div><i><span>${k+1}</span></i><span>${gtxt(u)}</span></div>`).join('')}</div>`:''}`:'<p class="muted">Details loading…</p>'}</div></details>`}).join('')}</div>
-<h3 class="sub">Suggested early items</h3><div class="irow">${h.items.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m?.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m?m.c+', '+m.cost.toLocaleString()+' souls':''}</small></span></button>`}).join('')}</div>`;
+${[['Start with',h.items.filter(n=>CAT_OF[n]?.tier<=2)],['Build towards',h.items.filter(n=>CAT_OF[n]?.tier>=3)]].filter(g=>g[1].length).map(([t,list])=>`<h3 class="sub">${t}</h3><div class="irow">${list.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m?.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m?m.c+', '+m.cost.toLocaleString()+' souls':''}</small></span></button>`}).join('')}</div>`).join('')}<p class="muted" style="font-size:15px;font-style:italic">Suggested items, not an official build.</p>`;
   }else{
     const gi=GIMG[l.id],ni=namedItems(l.f),nh=namedHeroes(l.f);
     body=`<span class="eyebrow">${esc(DOMS[l.dom][0])}</span><h1 class="title">${esc(l.name)}</h1>
@@ -533,6 +562,7 @@ ${ni.length?`<h3 class="sub">Items in this lesson</h3><div class="irow">${ni.map
 ${nh.length?`<h3 class="sub">Heroes in this lesson</h3><div class="roster">${nh.map(h=>hcard(h)).join('')}</div>`:''}`;
   }
   cur={l,qs:questions(l),i:0,ok:0,res:[]};
+  if(l.hero)setTimeout(()=>liveMeta(l.hero),0);
   $('view').innerHTML=`<button class="back" data-go="#/">← All lessons</button>${body}<div class="quiz cut" id="quiz"><div class="done-card"><h3 style="margin:4px 0 8px">Lock it in</h3><p class="muted" style="margin:0 auto 14px">Three questions on this lesson. Each right answer earns 50 souls, and the lesson comes back in your review queue.</p><button class="pri" data-a="quiz">Start the drill</button></div></div>`;
   if(pendRev){pendRev=false;cur.review=true;ask()}
 }
@@ -547,7 +577,7 @@ function fly(el,txt){const r=el.getBoundingClientRect(),f=document.createElement
 function pick(k){
   if(cur.answered)return;cur.answered=true;
   const q=cur.qs[cur.i],ok=cur.ord[k].i===q.answer;cur.res[cur.i]=ok;if(!cur.place)S.qs[q.question]=Date.now();
-  if(ok){cur.ok++;S.xp+=50;fly(document.querySelector(`[data-o="${k}"]`),'+50 souls')}
+  if(ok){cur.ok++;S.xp+=50;soulFx(document.querySelector(`[data-o="${k}"]`))}else SFX.miss()
   if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60)}
   if(cur.place&&!ok)cur.miss[q.dom]=(cur.miss[q.dom]||0)+1;
   document.querySelectorAll('[data-o]').forEach(b=>{const o=cur.ord[+b.dataset.o];b.disabled=true;if(o.i===q.answer)b.classList.add('ok');else if(+b.dataset.o===k)b.classList.add('no')});
@@ -584,7 +614,7 @@ function start(){
   if(OB.step===0)inner=`<span class="eyebrow">Step 1 of 3</span><h2 class="title">What do you play in Dota?</h2><p class="muted">We'll suggest heroes that feel familiar.</p><div class="choice">${Object.entries(ROLES).map(([k,r])=>`<button class="ch ${OB.role===k?'on':''}" data-role="${k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`;
   else if(OB.step===1)inner=`<span class="eyebrow">Step 2 of 3</span><h2 class="title">How good are you at Dota?</h2><p class="muted">Stronger players skip ahead to heroes sooner.</p><div class="choice">${RANKS.map(([k,t,d])=>`<button class="ch ${OB.rank===k?'on':''}" data-rank="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
   else{const fits=heroFits(OB.role).map(h=>h.id);
-    inner=`<span class="eyebrow">Step 3 of 3</span><h2 class="title">Pick up to 3 heroes to main</h2><p class="muted">Suggested for a ${esc(ROLES[OB.role]?.t||'')} player: ${esc(ROLES[OB.role]?.dl||'')}. They go to the front of your path. You can change this later.</p><div class="roster">${[...H.filter(h=>fits.includes(h.id)),...H.filter(h=>!fits.includes(h.id))].map(h=>`<button class="hc pick ${OB.pool.includes(h.id)?'on':''}" data-pk="${h.id}">${fits.includes(h.id)&&OB.role!=='any'?'<span class="star">Fits you</span>':''}<img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)"><div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`).join('')}</div>`}
+    inner=`<span class="eyebrow">Step 3 of 3</span><h2 class="title">Pick up to 3 heroes to main</h2><p class="muted">Suggested for a ${esc(ROLES[OB.role]?.t||'')} player: ${esc(ROLES[OB.role]?.dl||'')}. They go to the front of your path. You can change this later.</p><div class="roster">${[...H.filter(h=>fits.includes(h.id)),...H.filter(h=>!fits.includes(h.id))].map(h=>`<button class="hc pick ${OB.pool.includes(h.id)?'on':''}" data-pk="${h.id}">${fits.includes(h.id)&&OB.role!=='any'?'<span class="star">Fits you</span>':''}<img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)"><div class="nm">${esc(h.name)}</div></button>`).join('')}</div>`}
   const can=OB.step===0?OB.role:OB.step===1?OB.rank:true;
   $('view').innerHTML=`<div class="ob rise"><button class="back" data-a="${OB.step?'obback':'home'}">← Back</button>${st}${inner}<div class="sticky"><span class="muted" style="font-size:14px">${OB.step===2?OB.pool.length+'/3 picked':''}</span><button class="pri" data-a="obnext" ${can?'':'disabled style="opacity:.4"'}>${OB.step===2?(OB.pool.length?'Next: placement test':'Skip, take placement test'):'Next'}</button></div></div>`;
 }
@@ -600,6 +630,83 @@ function placeDone(){
   const nx=(weak[0]&&path().find(l=>l.dom===weak[0]&&!S.done[l.id]))||nextUp();
   $('quiz').innerHTML=`<div class="done-card rise"><span class="eyebrow">Placement</span><div class="big">${cur.ok}/12</div><h3>Your path is ready</h3><p class="muted">${weak.length?`Your weakest area was ${esc(DOMS[weak[0]]?.[0]||weak[0]).toLowerCase()}, so we'll start there.`:'Perfect score. Straight into your heroes.'}</p><div class="acts" style="justify-content:center"><button class="pri" data-go="#/lesson/${nx.id}">Start: ${esc(nx.name)}</button><button class="sec2" data-go="#/">See my path</button></div></div>`;
 }
+
+// ---------- live meta from api.deadlock-api.com (Valve data + in-game build browser) ----------
+const API='https://api.deadlock-api.com';
+const cacheGet=(k,ms)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&Date.now()-v.t<ms)return v.d}catch(e){}return null};
+const cacheSet=(k,d)=>{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
+async function apiJSON(path){const r=await fetch(API+path);if(!r.ok)throw new Error(r.status);return r.json()}
+async function heroesLive(){let d=cacheGet('sg_heroes',864e5);if(d)return d;
+  const all=await apiJSON('/v1/assets/heroes?only_active=true');d={};
+  all.forEach(h=>{d[h.class_name]={id:h.id,pop:h.popular_items||null}});cacheSet('sg_heroes',d);return d}
+async function itemsLive(){let d=cacheGet('sg_items',864e5);if(d)return d;
+  const all=await apiJSON('/v1/assets/items/by-type/upgrade').catch(()=>apiJSON('/v1/assets/items'));d={};
+  all.forEach(i=>{if(i.name)d[i.id]={n:i.name,c:i.class_name,img:i.shop_image_small_webp||i.shop_image_webp||i.image_webp||'',slot:i.item_slot_type,tier:i.item_tier}});cacheSet('sg_items',d);return d}
+const liveName=(it,cls)=>ICLASS[cls||it?.c]||it?.n;
+const liveIcon=(name,it)=>name&&CAT_OF[name]?iimg(name):(it?.img||'');
+const pct=v=>Math.round(v)+'%';
+const ago=ts=>{const d=Math.round((Date.now()/1000-ts)/86400);return d<1?'today':d===1?'yesterday':d<60?d+' days ago':new Date(ts*1000).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+async function liveMeta(hid){
+  const box=$('meta');if(!box)return;
+  box.innerHTML=`<h3 class="sub">The current meta</h3><p class="muted">Loading live data…</p>`;
+  try{
+    const [hs,items]=await Promise.all([heroesLive(),itemsLive()]);
+    const me=hs[HCLASS[hid]];if(!me)throw new Error('hero');
+    let html=`<h3 class="sub">The current meta</h3>`;
+    const pop=me.pop;
+    if(pop){
+      const col=(t,list)=>`<div class="mcol"><h4>${t}</h4>${[...list].sort((a,b)=>b.pick_pct-a.pick_pct).slice(0,6).map(x=>{const it=items[x.item_id],n=liveName(it,x.class_name);if(!n)return '';const m=CAT_OF[n];return `<button class="mrow ${m?'bg-'+m.c:''}" ${m?`data-item="${esc(n)}"`:''}><img src="${esc(liveIcon(n,it))}" alt="" loading="lazy"><span class="mn">${esc(n)}</span><span class="mp"><b>${pct(x.pick_pct)}</b> pick</span><span class="mw ${x.winrate_pct>=52?'hi':x.winrate_pct<=48?'lo':''}">${pct(x.winrate_pct)} win</span></button>`}).join('')}</div>`;
+      html+=`<p class="muted" style="margin:0 0 12px">What ${esc(HB[hid].name)} players are buying, from Valve's own match data${pop.timestamp?`, updated ${ago(pop.timestamp)}`:''}.</p><div class="mgrid">${col('Early game',pop.early_game||[])}${col('Mid game',pop.mid_game||[])}${col('Late game',pop.late_game||[])}</div>`;
+    }
+    box.innerHTML=html+`<div id="builds"><p class="muted">Loading the most-favourited builds…</p></div>`;
+    let builds=cacheGet('sg_b_'+hid,36e5);
+    if(!builds){builds=await apiJSON(`/v1/builds?hero_id=${me.id}&sort_by=weekly_favorites&sort_direction=desc&only_latest=true&build_language=English&limit=4`);builds=builds.map(b=>({name:b.hero_build.name,upd:b.hero_build.last_updated_timestamp,fav:b.num_weekly_favorites,cats:(b.hero_build.details?.mod_categories||[]).map(c=>({n:c.name,m:(c.mods||[]).map(m=>m.ability_id)}))}));cacheSet('sg_b_'+hid,builds)}
+    $('builds').innerHTML=builds.length?`<h3 class="sub" style="font-size:28px">Top builds this week</h3><p class="muted" style="margin:0 0 12px">The most-favourited ${esc(HB[hid].name)} builds in the in-game build browser this week. Search the name in game to import one.</p>${builds.map((b,k)=>`<details class="bld" ${k===0?'open':''}><summary><span class="bn">${esc(b.name)}</span><span class="bm">${b.fav!=null?`${b.fav.toLocaleString()} favourites this week`:''}${b.upd?`${b.fav!=null?', ':''}updated ${ago(b.upd)}`:''}</span></summary>${b.cats.filter(c=>c.m.length).map(c=>`<div class="bcat"><h5>${esc(c.n||'Items')}</h5><div class="icons">${c.m.map(id=>{const it=items[id],n=liveName(it);if(!it)return '';const m=CAT_OF[n];return `<button class="it ${m?'bg-'+m.c:''}" ${m?`data-item="${esc(n)}"`:''} title="${esc(n||'')}" aria-label="${esc(n||'')}"><img src="${esc(liveIcon(n,it))}" alt="" loading="lazy"></button>`}).join('')}</div></div>`).join('')}</details>`).join('')}`:'';
+  }catch(e){box.innerHTML=`<h3 class="sub">The current meta</h3><p class="muted">Live build data couldn't load right now. Check your connection and reopen this hero.</p>`}
+}
+
+// ---------- sound + soul effects (all synthesised; no audio files) ----------
+const SFX=(()=>{let ac=null,on=S.sound!==false;
+  const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac};
+  const tone=(f,t,d,{type='sine',g=.2,to=null,at=.005}={})=>{const a=ctx();if(!a)return;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);if(to)o.frequency.exponentialRampToValueAtTime(to,a.currentTime+t+d);v.gain.setValueAtTime(0,a.currentTime+t);v.gain.linearRampToValueAtTime(g,a.currentTime+t+at);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d);o.connect(v).connect(out());o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)};
+  let master=null;const out=()=>{const a=ctx();if(!master){master=a.createGain();master.gain.value=.55;master.connect(a.destination)}return master};
+  const noise=(t,d,{f=3000,q=1,g=.25,type='bandpass',to=null}={})=>{const a=ctx();if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);n.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,a.currentTime+t);if(to)fl.frequency.exponentialRampToValueAtTime(to,a.currentTime+t+d);const v=a.createGain();v.gain.value=g;n.connect(fl).connect(v).connect(out());n.start(a.currentTime+t)};
+  return {
+    get on(){return on},set(v){on=v;S.sound=v;save()},
+    shot(){if(!on)return;noise(0,.07,{f:2400,q:.7,g:.35,type:'highpass'});tone(180,0,.08,{type:'triangle',g:.18,to:70})},
+    pop(){if(!on)return;tone(880,.05,.35,{g:.16,to:1320});tone(1320,.07,.45,{g:.09,to:1760});tone(2640,.09,.25,{g:.04});noise(.05,.25,{f:6000,q:2,g:.06})},
+    collect(i){if(!on)return;tone(1568+i*90,0,.12,{g:.05})},
+    miss(){if(!on)return;tone(150,0,.22,{type:'triangle',g:.18,to:90});noise(0,.12,{f:400,q:.8,g:.12})},
+    intro(){if(!on)return;const a=ctx();if(!a)return;
+      noise(0,1.6,{f:300,to:5200,q:2.5,g:.22});noise(.9,1.2,{f:5200,to:900,q:2,g:.12});
+      const chord=[146.83,220,293.66,349.23,440,523.25];
+      chord.forEach((f,i)=>{[-6,6].forEach(dt=>{const o=a.createOscillator(),v=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;lp.type='lowpass';lp.frequency.setValueAtTime(300,a.currentTime+1.2);lp.frequency.exponentialRampToValueAtTime(2600,a.currentTime+3.6);lp.frequency.exponentialRampToValueAtTime(500,a.currentTime+8);const t0=a.currentTime+1.2+i*.12;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(.028,t0+1.4);v.gain.setValueAtTime(.028,a.currentTime+5.2);v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+8.5);o.connect(lp).connect(v).connect(out());o.start(t0);o.stop(a.currentTime+8.6)})});
+      [73.42,73.42*2].forEach(f=>tone(f,1.2,7,{type:'triangle',g:.12,at:.8}));
+      [[1174.66,3.4],[1396.91,3.7],[1760,4.0],[2349.32,4.4]].forEach(([f,t])=>tone(f,t,1.4,{g:.05}));
+    }}})();
+function soulFx(btn){
+  SFX.shot();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=btn.getBoundingClientRect(),x=r.left+Math.min(r.width-40,r.width*.82),y=r.top+r.height/2;
+  const badge=document.querySelector('#lvl b').getBoundingClientRect(),tx=badge.left+badge.width/2,ty=badge.top+badge.height/2;
+  let fx=document.querySelector('.fx');if(!fx){fx=document.createElement('div');fx.className='fx';document.body.appendChild(fx)}
+  const el=(c,X,Y)=>{const e=document.createElement('div');e.className=c;e.style.left=X+'px';e.style.top=Y+'px';fx.appendChild(e);return e};
+  const done=()=>{const l=$('lvl');l.classList.remove('gain');void l.offsetWidth;l.classList.add('gain');save()};
+  if(reduce){SFX.pop();done();return}
+  const orb=el('orb',x,y);
+  orb.animate([{transform:'translateY(0) scale(.3)',opacity:0},{transform:'translateY(-34px) scale(1)',opacity:1,offset:.35},{transform:'translateY(-46px) scale(1.15)',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  setTimeout(()=>{SFX.pop();const oy=y-46;
+    orb.animate([{transform:'translateY(-46px) scale(1.15)',opacity:1},{transform:'translateY(-46px) scale(1.9)',opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>orb.remove();
+    const ring=el('ring2',x,oy);ring.animate([{transform:'scale(.4)',opacity:1},{transform:'scale(4.2)',opacity:0}],{duration:420,easing:'ease-out'}).onfinish=()=>ring.remove();
+    for(let i=0;i<8;i++){const w=el('wisp',x,oy),a=Math.PI*2*i/8+Math.random()*.5,sp=26+Math.random()*30,mx=x+Math.cos(a)*sp,my=oy+Math.sin(a)*sp;
+      w.animate([{left:x+'px',top:oy+'px',opacity:1},{left:mx+'px',top:my+'px',opacity:1,offset:.28},{left:tx+'px',top:ty+'px',opacity:.9,transform:'scale(.6)'}],{duration:640+i*45,delay:20,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{w.remove();SFX.collect(i);if(i===7)done()}}
+  },250);
+}
+$('snd').onclick=()=>{SFX.set(!SFX.on);$('snd').classList.toggle('off',!SFX.on);$('snd').setAttribute('aria-label',SFX.on?'Turn sound off':'Turn sound on');if(SFX.on)SFX.pop()};
+$('snd').classList.toggle('off',!SFX.on);
+let introDone=false;try{introDone=sessionStorage.getItem('sg_intro')==='1'}catch(e){}
+const startIntro=e=>{if(introDone||e.target.closest('#snd'))return;introDone=true;try{sessionStorage.setItem('sg_intro','1')}catch(_){}SFX.intro()};
+document.addEventListener('pointerdown',startIntro,{once:false});
 
 // ---------- routing & events ----------
 function route(){
