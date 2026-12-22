@@ -549,7 +549,6 @@ ${weak.length?`<h3 class="sub">Shaky (under 3/3)</h3><div class="lgrid">${weak.m
 let OB={step:0,role:null,rank:null,pool:[]};
 function start(){
   show('view');
-  if(OB.step===0&&S.prof){OB.role=S.prof.role;OB.rank=S.prof.rank;OB.pool=[...(S.prof.pool||[])]}
   const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=OB.step?'on':''}"></i>`).join('')}</div>`;
   let inner;
   if(OB.step===0)inner=`<span class="eyebrow">Step 1 of 3</span><h2 class="title">What do you play in Dota?</h2><p class="muted">We'll suggest heroes that feel familiar.</p><div class="choice">${Object.entries(ROLES).map(([k,r])=>`<button class="ch ${OB.role===k?'on':''}" data-role="${k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`;
@@ -580,7 +579,7 @@ function route(){
   if(h==='heroes')return heroes();
   if(h==='items')return items();
   if(h==='review')return review();
-  if(h==='start'){OB={step:0,role:null,rank:null,pool:[]};return start()}
+  if(h==='start'){OB={step:0,role:S.prof?.role||null,rank:S.prof?.rank||null,pool:[...(S.prof?.pool||[])]};return start()}
   if(h==='place')return placement();
   return home();
 }
