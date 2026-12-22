@@ -313,7 +313,7 @@ dialog::backdrop{background:rgba(8,9,12,.72)}
 <main id="view" class="view wrap hide"></main>
 <dialog id="dlg"></dialog>
 
-<script src="data.js"></script>
+<script src="data.js?v=6"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -330,7 +330,7 @@ const iimg=n=>`img/item/${slug(n)}.webp`;
 const cimg=h=>`img/card/${h}.webp`;
 const aimg=(h,i)=>`img/ab/${h}${i+1}.webp`;
 let DET={abilities:{},items:{}};
-fetch('details.json').then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
+fetch("details.json?v=6").then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
 
 const DOMS={Game:['The match','Souls, lanes and objectives: how a game is actually won.'],Items:['The shop','Weapon, Vitality and Spirit: what to buy and why.'],Builds:['Builds','Which items suit which heroes, and how to counter.'],Heroes:['Heroes','All 44 heroes and their four abilities.']};
 const DOTA={
