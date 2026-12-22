@@ -133,7 +133,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--brass)}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px}
 .hc{padding:0;background:var(--card);border:1px solid var(--line);text-align:start;position:relative;--cut:10px}
 .hc:hover{border-color:var(--line2);background:var(--card2)}
-.hc img{width:100%;aspect-ratio:194/208;object-fit:cover;filter:saturate(.92)}
+.hc img{width:100%;aspect-ratio:280/330;object-fit:cover;object-position:top}
 .hc .nm{padding:8px 10px 0;font:800 20px/1 var(--d)}
 .hc small{display:block;padding:3px 10px 10px;font:italic 400 14px var(--s);color:var(--mute)}
 .hc.done{border-color:var(--soul2)}
@@ -201,13 +201,26 @@ footer{padding:32px 0 56px;color:var(--dim);font-size:14px;font-style:italic}
 .ib small{display:block;font:italic 400 14px var(--s);color:var(--mute)}
 h3.sub{font-size:34px;margin:34px 0 10px}
 
+/* hero portraits on in-game backgrounds */
+.stage{position:relative;aspect-ratio:4/5;overflow:hidden;background:#20232a center right/cover no-repeat;--cut:16px}
+.stage img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.stage.wide{aspect-ratio:4/3}
+.banner{background:#20232a 85% center/cover no-repeat}
+.banner img.por{position:absolute;right:4%;bottom:0;height:108%;width:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 10%);mask-composite:intersect}
+.banner::after{background:linear-gradient(90deg,rgba(21,23,28,.97) 0%,rgba(21,23,28,.85) 42%,rgba(21,23,28,0) 72%)}
+@media(max-width:560px){.banner{min-height:470px}.banner img.por{right:50%;transform:translateX(50%);height:58%;top:3%;bottom:auto}.banner::after{background:linear-gradient(0deg,rgba(21,23,28,.98) 30%,rgba(21,23,28,0) 62%)}}
+.hc img{background:#20232a 70% center/cover no-repeat}
+.mini img{object-position:center 15%}
 /* quiz */
 .quiz{margin-top:34px;background:var(--card);border:1px solid var(--line2);padding:26px;--cut:16px}
 .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .qbar{display:flex;gap:5px}.qbar i{width:30px;height:4px;background:rgba(201,163,90,.22)}.qbar i.ok{background:var(--ok)}.qbar i.no{background:var(--bad)}.qbar i.cur{background:var(--ink)}
 .qimg{display:flex;justify-content:center;margin:18px 0 4px}
 .qimg img{width:88px;height:88px;border:1px solid var(--line2)}
-.qimg img.round{border-radius:50%}
+.qimg img.round{border-radius:50%;border:0}
+.qimg img.por{width:96px;height:120px;object-fit:cover;object-position:top;background:#20232a}
+.qimg.wide img{width:100%;height:170px;object-fit:contain;background:#0f1013;border:1px solid var(--line)}
+.opt img[src*='/card/']{object-fit:cover;object-position:top;background:#20232a}
 .q{font:500 23px/1.35 var(--s);margin:16px 0 18px;max-width:30em}
 .opts{display:grid;gap:10px}
 .opt{text-align:start;border:1px solid var(--line2);background:var(--bg);font:400 18px var(--s);padding:12px 16px;display:flex;gap:14px;align-items:center;letter-spacing:0}
@@ -283,8 +296,10 @@ const gtxt=s=>esc(s).replace(/\[(\w+)\]/g,(m,k)=>` <kbd>${esc(KEYS[k]||k)}</kbd>
 const HB=Object.fromEntries(H.map(h=>[h.id,h]));
 const CAT_OF={};Object.entries(IT).forEach(([c,ts])=>ts.forEach((l,t)=>l.forEach(n=>CAT_OF[n]={c,cost:TIERS[t],tier:t+1})));
 const ITEMS=Object.keys(CAT_OF);
+const NEUTRAL=['Golden Goose Egg','Extra Charge','Sprint Boots','Mystic Expansion','Duration Extender','Long Range','Opening Rounds','Extended Magazine','Extra Stamina','Rapid Recharge'];
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const iimg=n=>`img/item/${slug(n)}.jpg`;
+const iimg=n=>`img/item/${slug(n)}.webp`;
+const cimg=h=>`img/card/${h}.webp`;
 const aimg=(h,i)=>`img/ab/${h}${i+1}.webp`;
 let DET={abilities:{},items:{}};
 fetch('details.json').then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
@@ -376,10 +391,14 @@ const cap=s=>s[0].toUpperCase()+s.slice(1);
 const mk=(question,right,wrong,explanation,img,optImgs)=>({question,options:[right,...wrong],answer:0,explanation,img,optImgs});
 function heroQ(h,t){
   const k=Math.floor(Math.random()*4),o=pickN(H,3,[h]);
-  if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`,{src:`img/card/${h.id}.jpg`},[aimg(h.id,3),...o.map(x=>aimg(x.id,3))]);
+  if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`,{src:cimg(h.id),por:1},[aimg(h.id,3),...o.map(x=>aimg(x.id,3))]);
   if(t===1)return mk(`What does ${h.name}'s ${h.ab[k][0]} do?`,cap(h.ab[k][1]),o.map(x=>cap(rnd(x.ab)[1])),`**${h.ab[k][0]}**: ${h.ab[k][1]}.`,{src:aimg(h.id,k),round:1});
-  if(t===2){const i=Math.floor(Math.random()*4);return mk(`Whose ability is ${h.ab[i][0]}?`,h.name,o.map(x=>x.name),`**${h.ab[i][0]}** belongs to **${h.name}**: ${h.ab[i][1]}.`,{src:aimg(h.id,i),round:1},[`img/card/${h.id}.jpg`,...o.map(x=>`img/card/${x.id}.jpg`)])}
-  return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`,null,[`img/card/${h.id}.jpg`,...o.map(x=>`img/card/${x.id}.jpg`)]);
+  if(t===2){const i=Math.floor(Math.random()*4);return mk(`Whose ability is ${h.ab[i][0]}?`,h.name,o.map(x=>x.name),`**${h.ab[i][0]}** belongs to **${h.name}**: ${h.ab[i][1]}.`,{src:aimg(h.id,i),round:1},[cimg(h.id),...o.map(x=>cimg(x.id))])}
+  const ps=PS[h.id];
+  if(t===4&&ps){const oo=o.filter(x=>PS[x.id]);return mk(`Whose game plan is this? "${ps.plan}"`,h.name,oo.map(x=>x.name),`That's how **${h.name}** wins fights.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
+  if(t===5&&ps){const right=rnd(ps.counter),wrong=pickN(NEUTRAL,3);return mk(`You're up against ${h.name}. Which item answers their kit best?`,right,wrong,`**${right}**. ${ps.why}`,{src:cimg(h.id),por:1},[iimg(right),...wrong.map(iimg)])}
+  if(t===6&&ps?.dota){const dn=ps.dota.split(':')[0],oo=o.filter(x=>!PS[x.id]?.dota||PS[x.id].dota.split(':')[0]!==dn);return mk(`Which Deadlock hero feels most like Dota's ${dn}?`,h.name,oo.map(x=>x.name),`**${h.name}**. ${ps.dota.split(':').slice(1).join(':').trim().replace(/^./,c=>c.toUpperCase())}.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
+  return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`,null,[cimg(h.id),...o.map(x=>cimg(x.id))]);
 }
 function itemQ(n,t){
   const m=CAT_OF[n],img={src:iimg(n)};
@@ -388,9 +407,19 @@ function itemQ(n,t){
   if(t===2&&ID[n]){const o=pickN(ITEMS.filter(x=>ID[x]&&CAT_OF[x].c===m.c),3,[n]);return mk(`Which item: "${cap(ID[n])}"?`,n,o,`That's **${n}**, a tier ${m.tier} ${m.c} item.`,null,[iimg(n),...o.map(iimg)])}
   return mk(`Which category is ${n} in?`,m.c,['Weapon','Vitality','Spirit'].filter(x=>x!==m.c).concat(['Movement']).slice(0,3),`${n} is a ${m.c} item.`,img);
 }
+function qpics(q,l){
+  const heroOf=t=>H.find(h=>h.name===t),isItem=t=>!!CAT_OF[t];
+  if(q.options.every(isItem))q.optImgs=q.options.map(iimg);
+  else if(q.options.every(heroOf))q.optImgs=q.options.map(t=>cimg(heroOf(t).id));
+  const ni=ITEMS.filter(n=>q.question.includes(n)),nh=H.filter(h=>q.question.includes(h.name));
+  if(ni.length)q.img={src:iimg(ni[0])};
+  else if(nh.length)q.img={src:cimg(nh[0].id),por:1};
+  else if(GTHUMB[l.id])q.img={src:GTHUMB[l.id],wide:1};
+  return q;
+}
 function questions(l){
-  if(l.hero){const h=HB[l.hero];return shuf([0,1,2,3]).slice(0,3).map(t=>heroQ(h,t))}
-  if(LQ[l.id]){const named=namedItems(l.f),own=shuf(LQ[l.id]).sort((a,b)=>(S.qs[a[0]]||0)-(S.qs[b[0]]||0)).map(([q,o,e])=>({question:q,options:o,answer:0,explanation:e}));
+  if(l.hero){const h=HB[l.hero],ps=PS[h.id],play=[4,5].concat(ps?.dota?[6]:[]);return shuf([rnd(play),...shuf([0,1,2,3]).slice(0,2)]).map(t=>heroQ(h,t))}
+  if(LQ[l.id]){const named=namedItems(l.f),own=shuf(LQ[l.id]).sort((a,b)=>(S.qs[a[0]]||0)-(S.qs[b[0]]||0)).map(([q,o,e])=>qpics({question:q,options:o,answer:0,explanation:e},l));
     return (l.dom==='Items'&&named.length)?[...own.slice(0,2),itemQ(rnd(named),Math.floor(Math.random()*3))]:own.slice(0,3)}
   const named=namedItems(l.f);
   const ps=P.filter(p=>p[0]===l.dom).map(p=>({question:p[2],options:p[3],answer:p[4],explanation:''}));
@@ -414,7 +443,7 @@ function lcard(l){
 }
 function hcard(h,extra=''){
   const s=S.done['h_'+h.id],mine=(S.prof?.pool||[]).includes(h.id);
-  return `<button class="hc ${s!==undefined?'done':''} ${extra}" data-go="#/lesson/h_${h.id}" data-h="${h.id}"><img src="img/card/${h.id}.jpg" alt="" loading="lazy">${mine?'<span class="star">Main</span>':''}${s!==undefined?'<span class="ok">✓</span>':''}<div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`;
+  return `<button class="hc ${s!==undefined?'done':''} ${extra}" data-go="#/lesson/h_${h.id}" data-h="${h.id}"><img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)">${mine?'<span class="star">Main</span>':''}${s!==undefined?'<span class="ok">✓</span>':''}<div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`;
 }
 
 function home(){
@@ -422,7 +451,7 @@ function home(){
   const total=LESSONS.length,doneN=LESSONS.filter(l=>S.done[l.id]!==undefined).length,pct=Math.round(doneN/total*100);
   const nx=nextUp(),due=dueList();
   const pool=(S.prof?.pool||[]);
-  const panel=S.prof?`<div class="wrap path"><div class="pcard cut"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><span class="eyebrow">Your path as a ${esc((ROLES[S.prof.role]?.t||'').toLowerCase())} player</span><h3>${nx?'Next: '+esc(nx.name):'Every lesson done'}</h3><p>${doneN} of ${total} lessons done${due.length?`, ${due.length} due for review`:''}.</p>${pool.length?`<div class="mini">${pool.map(h=>`<img src="img/card/${h}.jpg" alt="${esc(HB[h].name)}">`).join('')}</div>`:''}</div><div class="pacts">${due.length?`<button class="sec2" data-go="#/review">Review ${due.length}</button>`:''}${nx?`<button class="pri" data-go="#/lesson/${nx.id}">Continue</button>`:''}</div></div></div>`:'';
+  const panel=S.prof?`<div class="wrap path"><div class="pcard cut"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><span class="eyebrow">Your path as a ${esc((ROLES[S.prof.role]?.t||'').toLowerCase())} player</span><h3>${nx?'Next: '+esc(nx.name):'Every lesson done'}</h3><p>${doneN} of ${total} lessons done${due.length?`, ${due.length} due for review`:''}.</p>${pool.length?`<div class="mini">${pool.map(h=>`<img src="${cimg(h)}" alt="${esc(HB[h].name)}">`).join('')}</div>`:''}</div><div class="pacts">${due.length?`<button class="sec2" data-go="#/review">Review ${due.length}</button>`:''}${nx?`<button class="pri" data-go="#/lesson/${nx.id}">Continue</button>`:''}</div></div></div>`:'';
   const dom=d=>{const ls=LESSONS.filter(l=>l.dom===d);return `<section class="sec wrap" id="d-${d}"><div class="shead"><div><h2>${DOMS[d][0]}</h2><p>${DOMS[d][1]}</p></div><span class="count">${ls.filter(l=>S.done[l.id]!==undefined).length}/${ls.length}<small>done</small></span></div><div class="lgrid">${ls.map(lcard).join('')}</div></section>`};
   const feat=pool[0]||'infernus';
   $('home').innerHTML=`
@@ -433,7 +462,7 @@ function home(){
 <div class="btns">${S.prof?`<button class="go" data-go="${nx?'#/lesson/'+nx.id:'#/heroes'}">Continue learning</button><button class="sec2" data-go="#/start">Redo my setup</button>`:`<button class="go" data-go="#/start">Build my learning path</button><button class="sec2" data-go="#lessons">Browse lessons</button>`}</div>
 <p class="fine">Free, fan-made and not affiliated with Valve. Checked against the game files and the 26 November 2026 update.</p>
 </div>
-<figure class="frame cut"><figure class="cut" style="margin:0;aspect-ratio:4/5;overflow:hidden;--cut:16px"><img src="img/art/${feat}.jpg" alt="${esc(HB[feat].name)}"></figure><figcaption>${esc(HB[feat].name)}<small>${pool.length?'Your main':esc(HB[feat].role)}</small></figcaption></figure>
+<figure class="frame cut"><div class="stage cut" style="background-image:url(img/bg/${feat}.webp)"><img src="${cimg(feat)}" alt="${esc(HB[feat].name)}"></div><figcaption>${esc(HB[feat].name)}<small>${pool.length?'Your main':esc(HB[feat].role)}</small></figcaption></figure>
 </div></section>
 ${panel}
 <div id="lessons"></div>
@@ -445,7 +474,7 @@ ${['Game','Items','Builds'].map(dom).join('')}
 <ul><li>Matchup drills: how to lane against each hero</li><li>Build trainer: pick items for a real scenario and get graded</li><li>An AI coach that answers your questions about your heroes</li><li>Patch-day updates within 48 hours of every Deadlock patch</li></ul>
 <form id="proF" action="https://app.kit.com/forms/10367080/subscriptions" method="post" target="_blank"><input type="email" name="email_address" id="proE" placeholder="you@email.com" required aria-label="Email address"><button class="go">Get early access</button></form>
 <p class="msg hide" id="proM">You're on the list. Check your inbox to confirm.</p></div>
-<div class="proart cut"><img src="img/art/${pool[0]||'wraith'}.jpg" alt="" loading="lazy"></div>
+<div class="proart cut"><div class="stage wide" style="background-image:url(img/bg/${pool[0]||'wraith'}.webp)"><img src="${cimg(pool[0]||'wraith')}" alt="" loading="lazy"></div></div>
 </div></section>
 <footer><div class="wrap">Souls Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock, its heroes, artwork and icons are trademarks and copyright of Valve Corporation. Facts checked 21 Dec 2026 against the 26 Nov 2026 gameplay update. Your progress is saved in this browser only.</div></footer>`;
   $('proF').addEventListener('submit',e=>{
@@ -478,7 +507,7 @@ function itemDlg(n){
   const m=CAT_OF[n],d=DET.items?.[n],users=H.filter(h=>h.items.includes(n));
   $('dlg').innerHTML=`<div class="dlg bg-${m.c}" style="position:relative"><button class="x" data-close aria-label="Close">✕</button><div class="dh"><img src="${iimg(n)}" alt=""><div><span class="eyebrow c-${m.c}">${m.c}, tier ${m.tier}</span><h3>${esc(n)}</h3><span class="muted">${m.cost.toLocaleString()} souls</span></div></div>
 <p style="margin:16px 0 8px">${d?d.text.map(gtxt).join('<br>'):esc(cap(ID[n]||''))}</p>${d?.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}
-${users.length?`<p class="muted" style="font-size:14px;margin:14px 0 6px">Early pick for</p><div class="mini">${users.map(h=>`<img src="img/card/${h.id}.jpg" alt="${esc(h.name)}" title="${esc(h.name)}">`).join('')}</div>`:''}
+${users.length?`<p class="muted" style="font-size:14px;margin:14px 0 6px">Early pick for</p><div class="mini">${users.map(h=>`<img src="${cimg(h.id)}" alt="${esc(h.name)}" title="${esc(h.name)}">`).join('')}</div>`:''}
 <div class="acts"><button class="pri" data-qi="${esc(n)}">Quiz me on this</button></div></div>`;
   $('dlg').showModal();
 }
@@ -490,8 +519,9 @@ function lesson(id){
   let body;
   if(l.hero){const h=HB[l.hero];
     const build=h.style==='Gun'?'around Weapon items':h.style==='Spirit'?'around Spirit items':'as a hybrid of Weapon and Spirit items';
-    body=`<div class="banner cut"><img class="art" src="img/art/${h.id}.jpg" alt=""><div class="in"><h1>${esc(h.name)}</h1><p>${esc(h.blurb)} Usually built ${build}.</p><div class="chips"><span class="chip">${esc(h.role)}</span><span class="chip">${esc(h.style)} build</span></div></div></div>
-<h3 class="sub">Abilities</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Tap an ability for its in-game numbers and upgrades.</p>
+    body=`<div class="banner cut" style="background-image:url(img/bg/${h.id}.webp)"><img class="por" src="${cimg(h.id)}" alt=""><div class="in"><h1>${esc(h.name)}</h1><p>${esc(h.blurb)} Usually built ${build}.</p><div class="chips"><span class="chip">${esc(h.role)}</span><span class="chip">${esc(h.style)} build</span></div></div></div>
+${PS[h.id]?`<h3 class="sub">How to play</h3><p class="fact">${esc(PS[h.id].plan)}</p>${PS[h.id].dota?`<div class="dota"><b>Plays a bit like</b><span>${esc(PS[h.id].dota)}</span></div>`:''}<h3 class="sub">How to beat ${esc(h.name)}</h3><p class="muted" style="margin:0 0 6px">${esc(PS[h.id].why)}</p><div class="irow">${PS[h.id].counter.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m.c}, ${m.cost.toLocaleString()} souls</small></span></button>`}).join('')}</div>`:''}
+<h3 class="sub">Abilities</h3><p class="muted" style="margin:0 0 6px;font-size:16px">Tap an ability for its in-game numbers and upgrades.</p>
 <div class="abil">${h.ab.map((a,i)=>{const d=DET.abilities?.[h.id+(i+1)];return `<details class="ab"><summary><img src="${aimg(h.id,i)}" alt=""><div><span class="k">${i===3?'Ultimate':'Ability '+(i+1)}</span><div class="n">${esc(a[0])}</div><div class="d">${esc(cap(a[1]))}</div></div><span class="chev">▾</span></summary><div class="more">${d?`<p>${d.text.map(gtxt).join('<br>')}</p>${d.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}${d.up?.length?`<div class="ups">${d.up.map((u,k)=>`<div><i><span>${k+1}</span></i><span>${gtxt(u)}</span></div>`).join('')}</div>`:''}`:'<p class="muted">Details loading…</p>'}</div></details>`}).join('')}</div>
 <h3 class="sub">Suggested early items</h3><div class="irow">${h.items.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m?.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m?m.c+', '+m.cost.toLocaleString()+' souls':''}</small></span></button>`}).join('')}</div>`;
   }else{
@@ -503,14 +533,14 @@ ${ni.length?`<h3 class="sub">Items in this lesson</h3><div class="irow">${ni.map
 ${nh.length?`<h3 class="sub">Heroes in this lesson</h3><div class="roster">${nh.map(h=>hcard(h)).join('')}</div>`:''}`;
   }
   cur={l,qs:questions(l),i:0,ok:0,res:[]};
-  $('view').innerHTML=`<button class="back" data-go="#/">← All lessons</button>${body}<div class="quiz cut" id="quiz"><div class="done-card"><h3 style="margin:4px 0 8px">Lock it in</h3><p class="muted" style="margin:0 0 14px">Three questions on this lesson. Each right answer earns 50 souls, and the lesson comes back in your review queue.</p><button class="pri" data-a="quiz">Start the drill</button></div></div>`;
+  $('view').innerHTML=`<button class="back" data-go="#/">← All lessons</button>${body}<div class="quiz cut" id="quiz"><div class="done-card"><h3 style="margin:4px 0 8px">Lock it in</h3><p class="muted" style="margin:0 auto 14px">Three questions on this lesson. Each right answer earns 50 souls, and the lesson comes back in your review queue.</p><button class="pri" data-a="quiz">Start the drill</button></div></div>`;
   if(pendRev){pendRev=false;cur.review=true;ask()}
 }
 function qbar(){return `<span class="qbar">${cur.qs.map((_,i)=>`<i class="${cur.res[i]===true?'ok':cur.res[i]===false?'no':i===cur.i?'cur':''}"></i>`).join('')}</span>`}
 function ask(){
   const q=cur.qs[cur.i];
   const ord=shuf(q.options.map((t,i)=>({t,i,img:q.optImgs?.[i]})));cur.ord=ord;cur.answered=false;
-  $('quiz').innerHTML=`<div class="qtop"><span class="prog">Question ${cur.i+1} of ${cur.qs.length}</span>${cur.qs.length<=4?qbar():''}</div>${q.img?`<div class="qimg"><img class="${q.img.round?'round':''}" src="${q.img.src}" alt=""></div>`:''}<p class="q">${esc(q.question)}</p><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${k}">${o.img?`<img src="${o.img}" alt="">`:`<kbd>${k+1}</kbd>`}<span>${esc(o.t)}</span></button>`).join('')}</div><div id="after"></div>`;
+  $('quiz').innerHTML=`<div class="qtop"><span class="prog">Question ${cur.i+1} of ${cur.qs.length}</span>${cur.qs.length<=4?qbar():''}</div>${q.img?`<div class="qimg ${q.img.wide?'wide':''}"><img class="${q.img.round?'round':''} ${q.img.por?'por':''}" src="${q.img.src}" alt=""></div>`:''}<p class="q">${esc(q.question)}</p><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${k}">${o.img?`<img src="${o.img}" alt="">`:`<kbd>${k+1}</kbd>`}<span>${esc(o.t)}</span></button>`).join('')}</div><div id="after"></div>`;
   $('quiz').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function fly(el,txt){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='xpfly';f.textContent=txt;f.style.left=(r.right-60)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
@@ -554,7 +584,7 @@ function start(){
   if(OB.step===0)inner=`<span class="eyebrow">Step 1 of 3</span><h2 class="title">What do you play in Dota?</h2><p class="muted">We'll suggest heroes that feel familiar.</p><div class="choice">${Object.entries(ROLES).map(([k,r])=>`<button class="ch ${OB.role===k?'on':''}" data-role="${k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`;
   else if(OB.step===1)inner=`<span class="eyebrow">Step 2 of 3</span><h2 class="title">How good are you at Dota?</h2><p class="muted">Stronger players skip ahead to heroes sooner.</p><div class="choice">${RANKS.map(([k,t,d])=>`<button class="ch ${OB.rank===k?'on':''}" data-rank="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
   else{const fits=heroFits(OB.role).map(h=>h.id);
-    inner=`<span class="eyebrow">Step 3 of 3</span><h2 class="title">Pick up to 3 heroes to main</h2><p class="muted">Suggested for a ${esc(ROLES[OB.role]?.t||'')} player: ${esc(ROLES[OB.role]?.dl||'')}. They go to the front of your path. You can change this later.</p><div class="roster">${[...H.filter(h=>fits.includes(h.id)),...H.filter(h=>!fits.includes(h.id))].map(h=>`<button class="hc pick ${OB.pool.includes(h.id)?'on':''}" data-pk="${h.id}">${fits.includes(h.id)&&OB.role!=='any'?'<span class="star">Fits you</span>':''}<img src="img/card/${h.id}.jpg" alt="" loading="lazy"><div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`).join('')}</div>`}
+    inner=`<span class="eyebrow">Step 3 of 3</span><h2 class="title">Pick up to 3 heroes to main</h2><p class="muted">Suggested for a ${esc(ROLES[OB.role]?.t||'')} player: ${esc(ROLES[OB.role]?.dl||'')}. They go to the front of your path. You can change this later.</p><div class="roster">${[...H.filter(h=>fits.includes(h.id)),...H.filter(h=>!fits.includes(h.id))].map(h=>`<button class="hc pick ${OB.pool.includes(h.id)?'on':''}" data-pk="${h.id}">${fits.includes(h.id)&&OB.role!=='any'?'<span class="star">Fits you</span>':''}<img src="${cimg(h.id)}" alt="" loading="lazy" style="background-image:url(img/bg/${h.id}.webp)"><div class="nm">${esc(h.name)}</div><small>${esc(h.role)}, ${esc(h.style.toLowerCase())} build</small></button>`).join('')}</div>`}
   const can=OB.step===0?OB.role:OB.step===1?OB.rank:true;
   $('view').innerHTML=`<div class="ob rise"><button class="back" data-a="${OB.step?'obback':'home'}">← Back</button>${st}${inner}<div class="sticky"><span class="muted" style="font-size:14px">${OB.step===2?OB.pool.length+'/3 picked':''}</span><button class="pri" data-a="obnext" ${can?'':'disabled style="opacity:.4"'}>${OB.step===2?(OB.pool.length?'Next: placement test':'Skip, take placement test'):'Next'}</button></div></div>`;
 }
