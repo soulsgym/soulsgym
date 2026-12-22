@@ -1,0 +1,29 @@
+name: Hourly patch check
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: update, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: run
+        run: node scripts/update.mjs
+      - name: Open an issue for a new Valve patch
+        if: steps.run.outputs.new_patch != ''
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue create --title "New Deadlock patch: ${{ steps.run.outputs.new_patch }}" --body-file .patch-issue.md && rm .patch-issue.md
+      - name: Publish status.json
+        run: |
+          git config user.name "Souls Gym updater"
+          git config user.email "updater@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || (git commit -m "Hourly patch check" && git push)
