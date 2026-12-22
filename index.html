@@ -524,7 +524,7 @@ ${['Game','Items','Builds'].map(dom).join('')}
 <p class="msg hide" id="proM">You're on the list. Check your inbox to confirm.</p></div>
 <div class="proart cut"><div class="stage wide" style="background-image:url(img/bg/${pool[0]||'wraith'}.webp)"><img src="${cimg(pool[0]||'wraith')}" alt="" loading="lazy"></div></div>
 </div></section>
-<footer><div class="wrap">Souls Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock, its heroes, artwork and icons are trademarks and copyright of Valve Corporation. Facts checked 21 Dec 2026 against the 26 Nov 2026 gameplay update. Your progress is saved in this browser only.</div></footer>`;
+<footer><div class="wrap">Souls Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock, its heroes, artwork and icons are trademarks and copyright of Valve Corporation. Your progress is saved in this browser only.</div></footer>`;
   $('proF').addEventListener('submit',e=>{
     if($('proF').getAttribute('action').startsWith('KIT_')){e.preventDefault();$('proM').textContent='Signups open very soon.';$('proM').classList.remove('hide');return}
     setTimeout(()=>{$('proM').classList.remove('hide');$('proF').reset()},300);
