@@ -19,8 +19,12 @@ jobs:
         run: node scripts/update.mjs
       - name: Open an issue for a new Valve patch
         if: steps.run.outputs.new_patch != ''
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh issue create --title "New Deadlock patch: ${{ steps.run.outputs.new_patch }}" --body-file .patch-issue.md && rm .patch-issue.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.run.outputs.new_patch }}
+        run: |
+          gh issue create --title "New Deadlock patch - $TITLE" --body-file .patch-issue.md
+          rm .patch-issue.md
       - name: Publish status.json
         run: |
           git config user.name "Souls Gym updater"
