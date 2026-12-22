@@ -496,7 +496,7 @@ async function patchInfo(){
   const chk=mins<1?'just now':mins<60?`${mins} min ago`:mins<1440?`${Math.round(mins/60)} h ago`:`${Math.round(mins/1440)} d ago`;
   el.innerHTML=`<i class="dot${pend?' wait':''}" aria-hidden="true"></i>
 <b>Patch: <a href="${esc(st.patch.url)}" target="_blank" rel="noopener">${esc(st.patch.title)}</a></b>
-<span>${pend?'Valve released this on '+fmtDay(st.patch.date)+'. Lessons are being checked against it.':'Released '+fmtDay(st.patch.date)+'. Every lesson is checked against it.'}</span>
+<span>${pend?'Released '+fmtDay(st.patch.date)+'. Lessons were last checked against '+esc(st.content?.reviewed?.title||'an earlier patch')+'.':'Released '+fmtDay(st.patch.date)+'. Every lesson is checked against it.'}</span>
 <span>${st.game?.build?`Game build ${st.game.build}. `:''}Checked against Valve's patch notes daily, last ${chk}.</span>`;
   el.hidden=false;
 }
