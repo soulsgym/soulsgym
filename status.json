@@ -1,1 +1,90 @@
-{"checked":1797901500000,"game":{"build":6916,"built":1797758358000},"patch":{"title":"Street Brawl Hotfix - 12-19-2026","date":1797742073000,"url":"https://store.steampowered.com/news/app/1422450/view/1852363463743392"},"patches":[],"content":{"pending":[]},"errors":[]}
+{
+ "checked": 1797901676640,
+ "sources": [
+  "Valve patch notes on Steam",
+  "Official Deadlock changelog forum",
+  "Deadlock game files"
+ ],
+ "game": {
+  "build": 6916,
+  "built": 1797758358000
+ },
+ "patch": {
+  "title": "Street Brawl Hotfix - 12-19-2026",
+  "date": 1797742073000,
+  "url": "https://store.steampowered.com/news/app/1422450/view/1852363463743392"
+ },
+ "patches": [
+  {
+   "id": "1852363463743392",
+   "title": "Street Brawl Hotfix - 12-19-2026",
+   "date": 1797742073000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1852363463743392",
+   "by": "IceFrog"
+  },
+  {
+   "id": "1850460852999375",
+   "title": "Minor Update - 11-30-2026",
+   "date": 1796052223000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852999375",
+   "by": "IceFrog"
+  },
+  {
+   "id": "1850460852997301",
+   "title": "Minor Update - 11-29-2026",
+   "date": 1796004268000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852997301",
+   "by": "IceFrog"
+  },
+  {
+   "id": "1850460852992007",
+   "title": "Minor Update - 11-27-2026",
+   "date": 1795833226000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852992007",
+   "by": "IceFrog"
+  },
+  {
+   "id": "1850460852986472",
+   "title": "Minor Update - 11-26-2026",
+   "date": 1795713708000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1850460852986472",
+   "by": "IceFrog"
+  },
+  {
+   "id": "1848664643339845",
+   "title": "Minor Update - 11-04-2026",
+   "date": 1793854950000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1848664643339845",
+   "by": "IceFrog"
+  }
+ ],
+ "content": {
+  "pending": [],
+  "newHeroes": [],
+  "newItems": [
+   "Celestial Blessing",
+   "Cloak of Opportunity",
+   "Electric Slippers",
+   "Eternal Gift",
+   "Frostbite Charm",
+   "Haunting Shot",
+   "Infinite Rounds",
+   "Mystic Conduit",
+   "Mystical Piano",
+   "Nullification Burst",
+   "Omnicharge Signet",
+   "Prism Blast",
+   "Runed Gauntlets",
+   "Seraphim Wings",
+   "Shadow Strike",
+   "Shrink Ray",
+   "Unstable Concoction"
+  ],
+  "goneItems": [],
+  "reviewed": {
+   "title": "Street Brawl Hotfix - 12-19-2026",
+   "date": 1797742073000
+  }
+ },
+ "errors": []
+}
