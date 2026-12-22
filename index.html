@@ -2,121 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soul Gym: Deadlock for Dota players</title>
-<meta name="description" content="Free trainer that teaches Valve's Deadlock to Dota 2 players. Skip the MOBA basics: learn souls, orbs, objectives, items and all 44 heroes through short lessons and quizzes with Dota comparisons.">
+<meta name="description" content="The free Deadlock trainer built for Dota 2 players. Learn souls, objectives, items and all 44 heroes through short lessons, quizzes and spaced review, with a Dota comparison for every idea.">
+<meta property="og:title" content="Soul Gym: Deadlock, taught to Dota players">
+<meta property="og:description" content="Short lessons, real in-game art, a Dota comparison for every idea. Free.">
+<meta property="og:image" content="https://soulsgym.github.io/soulsgym/img/game/map.jpg">
+<meta name="theme-color" content="#0a0f0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='%235ee6c8'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%230d3b36'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#111a19,#eef3f1);--mute:light-dark(#566664,#9fb3af);--line:light-dark(#dde6e4,#22332f);--card:light-dark(#f2f6f5,#13221f);--deep:#0d3b36;--soul:light-dark(#0f8f7a,#47d9bb);--glow:#5ee6c8;--wpn:light-dark(#c8701a,#f0a04b);--vit:light-dark(#2e8b3a,#62c66e);--spi:light-dark(#7c47c9,#b78af2);--ok:light-dark(#0a7d3c,#3fd283);--bad:light-dark(#c62828,#ff6b6b)}
+:root{
+  --bg:#0a0f0e;--bg2:#0f1716;--card:#131d1b;--card2:#182523;--line:#243431;--line2:#2f4540;
+  --ink:#eef3f1;--mute:#9db1ad;--dim:#6f8581;
+  --soul:#5ee6c8;--soul2:#2fb89c;--brass:#e0bd7e;--brass2:#a8844a;
+  --wpn:#f0a04b;--vit:#6fcf7a;--spi:#b78af2;--ok:#3fd283;--bad:#ff6b6b;
+  --r:16px;--shadow:0 10px 30px rgba(0,0,0,.35);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Oswald,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-button,input{font:600 16px Inter,sans-serif}
-button{border:0;border-radius:12px;min-height:44px;padding:10px 18px;cursor:pointer;color:inherit;background:var(--card)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Oswald,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+img{display:block;max-width:100%}
+button,input{font:600 16px Inter,sans-serif;color:inherit}
+button{border:0;border-radius:12px;min-height:44px;padding:10px 18px;cursor:pointer;background:var(--card2)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--soul);outline-offset:2px}
+a{color:var(--soul)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 .hide{display:none!important}
-.pri{background:var(--soul);color:#fff}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pri{background:var(--soul);color:#062520}
+.pri:hover{background:#7ff0d6}
+.sec2{background:var(--card2);color:var(--ink);border:1px solid var(--line2)}
+.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.muted{color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--mute);white-space:nowrap}
+.c-Weapon{color:var(--wpn)}.c-Vitality{color:var(--vit)}.c-Spirit{color:var(--spi)}
+.bg-Weapon{--cat:var(--wpn)}.bg-Vitality{--cat:var(--vit)}.bg-Spirit{--cat:var(--spi)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .35s ease both}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(10,15,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{font:700 21px Oswald,sans-serif;display:flex;gap:9px;align-items:center;background:none;padding:0;letter-spacing:.02em;text-transform:uppercase}
+nav{display:flex;gap:2px;margin-left:8px}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+nav a:hover,nav a.on{color:var(--ink);background:var(--card2)}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lvl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 5px;white-space:nowrap}
+.lvl b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#aaf7e6,var(--soul) 45%,#13695a);color:#06201c;font:700 12px Inter}
+.streak{font-size:13px;font-weight:600;color:var(--brass);white-space:nowrap}
+@media(max-width:720px){header{backdrop-filter:none;background:var(--bg)}nav{position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:rgba(10,15,14,.96);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));margin:0;z-index:30}nav a{font-size:13px;flex:1;text-align:center}body{padding-bottom:64px}.streak{display:none}}
 </style>
 </head>
 <body>
+<header><div class="wrap">
+<button class="logo" data-go="#/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#5ee6c8"/><circle cx="13" cy="13" r="5" fill="#0d3b36"/></svg>Soul Gym</button>
+<nav id="nav"><a href="#/" data-n="">Learn</a><a href="#/heroes" data-n="heroes">Heroes</a><a href="#/items" data-n="items">Items</a><a href="#/review" data-n="review">Review</a></nav>
+<div class="me"><span class="streak" id="streak"></span><span class="lvl" id="lvl"><b>1</b><span>0 souls</span></span></div>
+</div></header>
 
 <style>
-header{background:var(--deep);color:#fff}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-header a{color:#fff;text-decoration:none}
-.logo{font:700 22px Oswald,sans-serif;display:flex;gap:10px;align-items:center;background:none;padding:0;color:#fff}
-.pill{background:var(--glow);color:#06201c;font-weight:600;font-size:14px;border-radius:99px;padding:4px 12px;white-space:nowrap}
-</style>
-<header><div class="wrap"><button class="logo" id="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#5ee6c8"/><circle cx="13" cy="13" r="5" fill="#0d3b36"/></svg>Soul Gym</button><span class="pill" id="xp">0 souls earned</span></div></header>
-
-<style>
-.hero{background:var(--deep);color:#fff;padding:26px 0 36px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(36px,7vw,52px)}
-.hero p{color:#cfe9e3;max-width:52ch;margin:14px 0 22px}
-.go{background:var(--glow);color:#06201c;font-size:18px;padding:14px 26px}
-.ghost{background:rgba(255,255,255,.12);color:#fff}
+/* home hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(900px 400px at 80% 10%,rgba(94,230,200,.12),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(224,189,126,.08),transparent 60%),var(--bg2)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:46px 50px}
+.hero h1{font-size:clamp(40px,6.4vw,68px);text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--soul)}
+.hero p.lead{color:#c9dad6;font-size:18px;max-width:50ch;margin:18px 0 26px}
+.go{background:var(--soul);color:#062520;font-size:17px;padding:14px 26px;box-shadow:0 8px 30px rgba(94,230,200,.25)}
+.go:hover{background:#7ff0d6}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.map{width:100%;height:auto}
-@media(max-width:640px){.hgrid{grid-template-columns:1fr}.map{max-width:280px}}
-.fine{font-size:13px;color:#9fd6ca;margin-top:16px}
-</style>
-<main id="home">
-<section class="hero"><div class="wrap hgrid">
-<div>
-<h1>Deadlock, taught to Dota players.</h1>
-<p>You already know last hits, wave control and item timings. Soul Gym skips all that and teaches what's actually different in Deadlock, with a Dota comparison for every idea. Short lessons, quick quizzes, free.</p>
-<div class="btns"><button class="go" id="goBtn">Take the 2-minute placement test</button><button class="ghost" id="skipBtn">Browse lessons</button></div>
-<p class="fine">Fan-made and free. Not affiliated with Valve. Facts checked 21 Dec 2026 against the 26 Nov 2026 gameplay update.</p>
-</div>
-<svg class="map" viewBox="0 0 300 300" role="img" aria-label="Diagram of Deadlock's three lanes between two bases, with a soul orb in the middle">
-<rect x="10" y="10" width="280" height="280" rx="24" fill="#0f4a43"/>
-<path d="M60 250 C60 150 60 100 150 60" stroke="#e9c46a" stroke-width="10" fill="none" stroke-linecap="round"/>
-<path d="M60 250 L240 50" stroke="#5aa9e6" stroke-width="10" fill="none" stroke-linecap="round"/>
-<path d="M60 250 C150 240 230 220 240 50" stroke="#62c66e" stroke-width="10" fill="none" stroke-linecap="round"/>
-<circle cx="60" cy="250" r="22" fill="#47d9bb"/><circle cx="240" cy="50" r="22" fill="#ff8a65"/>
-<circle cx="150" cy="150" r="13" fill="#5ee6c8" stroke="#fff" stroke-width="3"/>
-<text x="60" y="290" fill="#cfe9e3" font-size="13" text-anchor="middle" font-family="Inter">Your base</text>
-<text x="240" y="24" fill="#cfe9e3" font-size="13" text-anchor="middle" font-family="Inter">Enemy base</text>
-</svg>
-</div></section>
+.fine{font-size:12.5px;color:var(--dim);margin-top:18px}
+.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--mute)}.stats b{display:block;font:700 26px Oswald;color:var(--ink)}
+.fan{position:relative;height:430px}
+.fan figure{position:absolute;margin:0;width:56%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1);transition:transform .5s}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+.fan figure:nth-child(1){left:0;top:40px;transform:rotate(-8deg)}
+.fan figure:nth-child(2){left:22%;top:0;z-index:2;transform:rotate(1deg)}
+.fan figure:nth-child(3){right:0;top:50px;transform:rotate(9deg)}
+.fan figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 15px Oswald;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr;padding-block:30px 34px}.fan{height:300px;max-width:420px;width:100%;margin:0 auto}}
 
-<style>
-.sec{padding-block:30px 6px}
-.sec h2{font-size:30px;margin-bottom:6px}
-.sub{color:var(--mute);margin:0 0 16px}
-.dom{margin-bottom:28px}.dom h3{font-size:24px;margin-bottom:4px}.dom>p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 90px 64px;gap:10px;align-items:center;width:100%;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;text-align:start;font-weight:500}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--soul)}
-.st{font-size:13px;color:var(--mute);text-align:end}.st.m{color:var(--ok);font-weight:600}
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.hb{text-align:start;font-size:14px;line-height:1.25;padding:10px 12px;display:grid;gap:4px;border:1px solid var(--line);background:var(--bg)}
-.hb small{color:var(--mute);font-weight:500;font-size:12px}
-.hb.done{border-color:var(--soul)}
-</style>
-<section class="sec wrap" id="topics"></section>
+/* path panel */
+.path{margin-top:-28px;position:relative;z-index:3}
+.pcard{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:20px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;box-shadow:var(--shadow)}
+.ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--soul) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 20px Oswald}
+.pcard h3{font-size:22px}
+.pcard p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mini{display:flex;gap:6px;margin-top:10px}
+.mini img{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid var(--line2)}
+@media(max-width:720px){.pcard{grid-template-columns:auto minmax(0,1fr)}.pacts{grid-column:1/-1;justify-content:stretch}.pacts button{flex:1}}
 
-<style>
-.pro{background:var(--deep);color:#fff;margin-top:30px;padding:34px 0}
-.pro h2{font-size:32px}.pro p{color:#cfe9e3;max-width:60ch}
-.pro ul{color:#cfe9e3;padding-left:20px}
+/* sections */
+.sec{padding-block:38px 6px}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.shead h2{font-size:clamp(28px,4vw,36px);text-transform:uppercase}
+.shead p{margin:6px 0 0;color:var(--mute)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lc{position:relative;text-align:start;padding:0;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.lc:hover{transform:translateY(-2px);border-color:var(--line2)}
+.lc .th{height:112px;position:relative;background:linear-gradient(135deg,#123631,#0c1f1c);overflow:hidden}
+.lc .th img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.lc .th .glyph{position:absolute;inset:0;display:grid;place-items:center;font:700 44px Oswald;color:rgba(94,230,200,.35)}
+.lc .th .icons{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px}
+.lc .th .icons img{width:48px;height:48px;border-radius:10px;opacity:1;border:1px solid rgba(255,255,255,.15)}
+.lc .bd{padding:12px 14px 14px;display:grid;gap:6px}
+.lc .nm{font:600 18px Oswald;letter-spacing:.02em}
+.lc .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.pips{display:flex;gap:3px}.pips i{width:16px;height:5px;border-radius:3px;background:var(--line2)}.pips i.on{background:var(--soul)}
+.tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:7px;background:rgba(0,0,0,.6);color:var(--brass)}
+.tag.due{color:#062520;background:var(--brass)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:36px;padding:6px 14px;font-size:14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* roster */
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.hc{padding:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:start;position:relative;transition:transform .15s}
+.hc:hover{transform:translateY(-2px)}
+.hc img{width:100%;aspect-ratio:194/208;object-fit:cover}
+.hc .nm{padding:8px 10px 2px;font:600 15px Oswald;letter-spacing:.02em}
+.hc small{display:block;padding:0 10px 10px;font-size:11.5px;color:var(--mute)}
+.hc.done{border-color:var(--soul2)}
+.hc .ok{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;background:var(--soul);color:#062520;display:grid;place-items:center;font-size:13px;font-weight:800}
+.hc .star{position:absolute;top:7px;left:7px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--brass);color:#1d1404}
+
+/* pro */
+.pro{margin-top:46px;border-top:1px solid var(--line);background:radial-gradient(700px 300px at 85% 0%,rgba(224,189,126,.12),transparent 60%),var(--bg2);padding:44px 0}
+.prog2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.pro h2{font-size:clamp(30px,4vw,40px);text-transform:uppercase}
+.pro p{color:#c9dad6;max-width:56ch}
+.pro ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.pro li{display:flex;gap:10px;align-items:start}.pro li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:50%;background:var(--brass)}
 .pro form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.pro input{flex:1 1 220px;min-height:48px;border-radius:12px;border:0;padding:0 14px;font-weight:500}
-.pro .msg{color:var(--glow);font-weight:600;margin-top:10px}
-footer{padding:26px 0 40px;color:var(--mute);font-size:13px}
+.pro input{flex:1 1 220px;min-height:50px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);padding:0 14px;font-weight:500}
+.pro .msg{color:var(--soul);font-weight:600;margin-top:10px}
+.proart img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 25%}
+.proart{border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow)}
+@media(max-width:820px){.prog2{grid-template-columns:1fr}}
+footer{padding:30px 0 50px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:0}
 </style>
-<section class="pro" id="pro"><div class="wrap">
-<h2>Soul Gym Pro is coming.</h2>
-<p>Everything here stays free. Pro adds:</p>
-<ul><li>Matchup drills: how to lane against each hero</li><li>Build trainer: pick items for a scenario and get graded</li><li>Patch-day updates within 48 hours of every Deadlock patch</li></ul>
-<form id="proF" action="KIT_FORM_ACTION" method="post" target="_blank"><input type="email" name="email_address" id="proE" placeholder="you@email.com" required aria-label="Email address"><button class="go" id="proB">Get early access</button></form>
-<p class="msg hide" id="proM">You're on the list. Check your inbox to confirm.</p>
-</div></section>
-<footer><div class="wrap">Soul Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock is a trademark of Valve Corporation. Your progress is saved in this browser only.</div></footer>
-</main>
+
+<main id="home"></main>
 
 <style>
-.view{padding-block:24px 50px}
-.back{background:none;padding:8px 0;color:var(--soul)}
-.view h2{font-size:clamp(28px,6vw,40px);margin:8px 0 14px}
-.fact{font-size:17px;max-width:65ch}
-.dota{background:var(--card);border-left:4px solid var(--soul);border-radius:10px;padding:12px 16px;margin:16px 0;max-width:65ch}
-.dota b{display:block;font-size:13px;color:var(--soul)}
-.abil{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
-.abil li{background:var(--card);border-radius:10px;padding:10px 14px}
-.q{font-size:19px;font-weight:600;margin:10px 0 14px}
+.view{padding-block:22px 60px}
+.back{background:none;padding:8px 0;color:var(--soul);min-height:36px}
+.banner{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:var(--card);min-height:260px;display:flex;align-items:end;margin:8px 0 22px}
+.banner img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,14,.95) 0%,rgba(10,15,14,.7) 45%,rgba(10,15,14,.1) 100%)}
+.banner .in{position:relative;z-index:1;padding:26px;max-width:620px}
+.banner h1{font-size:clamp(38px,7vw,64px);text-transform:uppercase}
+.banner p{color:#d4e2df;margin:10px 0 0;font-size:16.5px}
+.banner .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.title{font-size:clamp(32px,6vw,48px);text-transform:uppercase;margin:6px 0 14px}
+.fact{font-size:17.5px;max-width:68ch;line-height:1.65}
+.dota{background:linear-gradient(135deg,rgba(224,189,126,.12),rgba(224,189,126,.04));border:1px solid rgba(224,189,126,.3);border-radius:14px;padding:14px 18px;margin:18px 0;max-width:68ch}
+.dota b{display:flex;align-items:center;gap:8px;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#0b0d0c}
+.gal img{width:100%;height:100%;max-height:420px;object-fit:contain}
+.gal figcaption{font-size:12.5px;color:var(--mute);padding:8px 12px}
+.abil{display:grid;gap:10px;margin:14px 0}
+.ab{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ab summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;cursor:pointer}
+.ab summary::-webkit-details-marker{display:none}
+.ab summary img{width:56px;height:56px;border-radius:50%}
+.ab .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.ab .n{font:600 19px Oswald;letter-spacing:.02em}
+.ab .d{font-size:14px;color:var(--mute)}
+.ab .chev{color:var(--dim);transition:transform .2s}
+.ab[open] .chev{transform:rotate(180deg)}
+.ab .more{padding:0 16px 16px 84px;font-size:14.5px}
+.ab .more p{margin:0 0 10px;color:#d4e2df}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kv span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 9px;color:var(--mute)}.kv span b{color:var(--ink);font-weight:600}
+.ups{display:grid;gap:6px;margin-top:10px}
+.ups div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:13.5px}
+.ups i{font-style:normal;font:700 11px Inter;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--brass);border:1px solid var(--line2)}
+kbd{font:600 11px Inter;background:var(--card2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+@media(max-width:560px){.ab .more{padding-left:16px}.banner::after{background:linear-gradient(0deg,rgba(10,15,14,.97) 15%,rgba(10,15,14,.5) 60%,rgba(10,15,14,.1))}.banner{min-height:340px}}
+.irow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ib{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;min-height:52px}
+.ib img{width:40px;height:40px;border-radius:9px;border:1px solid color-mix(in srgb,var(--cat,#fff) 55%,transparent)}
+.ib small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+h3.sub{font-size:20px;text-transform:uppercase;margin:26px 0 8px;letter-spacing:.03em}
+
+/* quiz */
+.quiz{margin-top:26px;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:22px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qbar{display:flex;gap:5px}.qbar i{width:28px;height:6px;border-radius:4px;background:var(--line2)}.qbar i.ok{background:var(--ok)}.qbar i.no{background:var(--bad)}.qbar i.cur{background:var(--ink)}
+.qimg{display:flex;justify-content:center;margin:16px 0 4px}
+.qimg img{width:84px;height:84px;border-radius:16px;border:1px solid var(--line2)}
+.qimg img.round{border-radius:50%}
+.q{font:600 20px/1.35 Inter;margin:14px 0 16px}
 .opts{display:grid;gap:10px}
-.opt{text-align:start;border:2px solid var(--line);background:var(--bg);font-weight:500}
+.opt{text-align:start;border:2px solid var(--line2);background:var(--bg);font-weight:500;padding:12px 16px;display:flex;gap:12px;align-items:center;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--soul2)}
+.opt kbd{flex:none}
+.opt img{width:40px;height:40px;border-radius:10px;flex:none}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
 .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
-.fb{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--card)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--bad)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.prog{font-size:14px;color:var(--mute)}
+.prog{font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.04em}
+.done-card{text-align:center;padding:10px 0}
+.done-card h3{font-size:34px;text-transform:uppercase}
+.done-card .big{font:700 64px Oswald;color:var(--soul)}
+.xpfly{position:fixed;z-index:50;pointer-events:none;font:700 18px Oswald;color:var(--soul);animation:fly 1s ease-out forwards}
+@keyframes fly{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+
+/* onboarding */
+.ob{max-width:820px;margin:0 auto}
+.steps{display:flex;gap:6px;margin:14px 0 20px}.steps i{flex:1;height:5px;border-radius:4px;background:var(--line2)}.steps i.on{background:var(--soul)}
+.choice{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ch{text-align:start;padding:16px;border:2px solid var(--line2);background:var(--card);border-radius:14px;display:grid;gap:4px}
+.ch b{font:600 19px Oswald;letter-spacing:.02em}.ch span{font-size:13.5px;color:var(--mute);font-weight:500}
+.ch.on{border-color:var(--soul);background:color-mix(in srgb,var(--soul) 10%,var(--card))}
+.hc.pick.on{outline:3px solid var(--soul);outline-offset:-3px}
+.sticky{position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--bg) 35%);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+@media(max-width:720px){.sticky{bottom:64px}}
+
+/* items */
+.shop{display:grid;gap:22px}
+.cat h3{font-size:24px;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.cat h3::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--cat)}
+.tier{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.tier .tl{font:600 13px Inter;color:var(--mute)}.tier .tl b{display:block;font:700 20px Oswald;color:var(--ink)}
+.icons{display:flex;flex-wrap:wrap;gap:8px}
+.it{padding:0;width:56px;height:56px;min-height:0;border-radius:12px;overflow:hidden;border:2px solid color-mix(in srgb,var(--cat) 45%,transparent);background:#000;position:relative}
+.it img{width:100%;height:100%}
+.it:hover{border-color:var(--cat);transform:scale(1.06)}
+.it.mine::after{content:"";position:absolute;right:3px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--soul);border:2px solid #000}
+.search{width:100%;max-width:360px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);padding:0 14px;font-weight:500}
+dialog{border:1px solid var(--line2);border-radius:20px;background:var(--card);color:var(--ink);padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.dlg{padding:22px}
+.dh{display:flex;gap:16px;align-items:center}
+.dh img{width:76px;height:76px;border-radius:14px;border:2px solid var(--cat)}
+.dh h3{font-size:28px;text-transform:uppercase}
+.x{position:absolute;top:10px;right:10px;background:var(--card2);min-height:36px;width:36px;padding:0;border-radius:50%}
 </style>
 <main id="view" class="view wrap hide"></main>
+<dialog id="dlg"></dialog>
 
 <script src="data.js"></script>
 <script>
@@ -124,9 +260,18 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const KEYS={ADS:'Aim',Ability1:'1',Ability2:'2',Ability3:'3',Ability4:'4',Attack:'Fire',AltCast:'Alt-cast',MoveForward:'W',Crouch:'Crouch',Roll:'Dash',Mantle:'Jump'};
+const gtxt=s=>esc(s).replace(/\[(\w+)\]/g,(m,k)=>` <kbd>${esc(KEYS[k]||k)}</kbd> `).replace(/\n+/g,'<br>');
 const HB=Object.fromEntries(H.map(h=>[h.id,h]));
 const CAT_OF={};Object.entries(IT).forEach(([c,ts])=>ts.forEach((l,t)=>l.forEach(n=>CAT_OF[n]={c,cost:TIERS[t],tier:t+1})));
-const DOMS={Game:'Souls, lanes and objectives: how a match is won.',Items:'Weapon, vitality and spirit: what to buy and why.',Builds:'Which items suit which heroes, and how to counter.',Heroes:'All 44 heroes and their four abilities.'};
+const ITEMS=Object.keys(CAT_OF);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const iimg=n=>`img/item/${slug(n)}.jpg`;
+const aimg=(h,i)=>`img/ab/${h}${i+1}.webp`;
+let DET={abilities:{},items:{}};
+fetch('details.json').then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
+
+const DOMS={Game:['The match','Souls, lanes and objectives: how a game is actually won.'],Items:['The shop','Weapon, Vitality and Spirit: what to buy and why.'],Builds:['Builds','Which items suit which heroes, and how to counter.'],Heroes:['Heroes','All 44 heroes and their four abilities.']};
 const DOTA={
 souls:'Gold and XP rolled into one currency. Your soul total is your level.',
 orbs:'The last hit and deny, but on a delay: the trooper dies, then you shoot the floating orb. Green orb = confirm, orange orb = deny.',
@@ -152,118 +297,303 @@ scaling:'Like right-click carries vs nukers, but most heroes can lean either way
 roles:'Frontliner ≈ offlane tank, assassin ≈ ganker or mid, support ≈ healer support. With 6 players, roles are looser.',
 counters:'The same counter-building habit you have in Dota, with Deadlock item names.',
 herofit:'Read the kit before buying, exactly as you would in Dota.'};
+const GIMG={
+map:[['img/game/map.jpg','The full map: your base at the bottom, theirs at the top.'],['img/game/lane-york.jpg','Yellow lane'],['img/game/lane-broadway.jpg','Blue lane'],['img/game/lane-greenwich.jpg','Green lane']],
+objectives:[['img/game/map.jpg','Each diamond on a lane is an objective to break, in order.']],
+patron:[['img/game/base-archmother.jpg','The Archmother'],['img/game/base-hiddenking.jpg','The Hidden King']],
+urn:[['img/game/urn.jpg','The Soul Urn']],
+midboss:[['img/game/midboss.jpg','The Mid-Boss']],
+jungle:[['img/game/districts.jpg','The four districts between the lanes']]};
+const GTHUMB={map:'img/game/map.jpg',objectives:'img/game/lane-broadway.jpg',patron:'img/game/base-hiddenking.jpg',urn:'img/game/urn.jpg',midboss:'img/game/midboss.jpg',jungle:'img/game/districts.jpg',rift:'img/game/base-archmother.jpg'};
+const GLYPH={souls:'◉',orbs:'●',sharing:'⇄',haunted:'☠',boons:'▲',comeback:'↺',roles:'◇'};
 
-let S={done:{},xp:0,placed:false};
+const ROLES={
+carry:{t:'Carry',d:'Safe lane, farm, right-click late',want:['Ranged','Gun'],dl:'Gun-built heroes who scale with Weapon items'},
+mid:{t:'Mid',d:'Tempo, solo kills, rotations',want:['Assassin','Spirit damage'],dl:'Assassins and spirit-damage heroes'},
+off:{t:'Offlane',d:'Initiate, absorb, make space',want:['Melee'],dl:'Durable melee frontliners'},
+soft:{t:'Soft support',d:'Roam, set up kills',want:['Support','Assassin'],dl:'Supports and pick-off heroes'},
+hard:{t:'Hard support',d:'Save, heal, ward',want:['Support'],dl:'Healers and protectors'},
+any:{t:'All of them',d:'I fill whatever is needed',want:[],dl:'A spread of heroes'}};
+const RANKS=[['new','New to MOBAs','Barely played Dota'],['herald','Herald–Crusader','Know the basics'],['archon','Archon–Legend','Solid fundamentals'],['ancient','Ancient–Divine','Strong player'],['immortal','Immortal','Top of the ladder']];
+const heroFits=r=>{const w=(ROLES[r]||ROLES.any).want;return w.length?H.filter(h=>w.includes(h.role)||w.includes(h.style)):H};
+
+// ---------- state ----------
+const DAY=864e5;
+let S={done:{},xp:0,placed:false,box:{},seen:{},prof:null,days:[],mistakes:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('soulgym')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('soulgym',JSON.stringify(S))}catch(e){}$('xp').textContent=S.xp.toLocaleString()+' souls earned'};
+const today=()=>new Date().toISOString().slice(0,10);
+const level=()=>1+Math.floor(Math.sqrt(S.xp/150));
+function streak(){const d=new Set(S.days);let n=0,t=new Date();for(;;){const k=t.toISOString().slice(0,10);if(d.has(k)){n++;t=new Date(t-DAY)}else{if(n===0&&k===today()){t=new Date(t-DAY);if(d.has(t.toISOString().slice(0,10)))continue}break}}return n}
+const save=()=>{try{localStorage.setItem('soulgym',JSON.stringify(S))}catch(e){}
+  $('lvl').innerHTML=`<b>${level()}</b><span>${S.xp.toLocaleString()} souls</span>`;
+  const s=streak();$('streak').textContent=s>1?`${s}-day streak`:''};
+const INT=[0,1,3,7,16,35];
+const isDue=id=>S.seen[id]!==undefined&&Date.now()>=S.seen[id]+INT[S.box[id]||0]*DAY;
+const dueList=()=>LESSONS.filter(l=>isDue(l.id)&&(S.box[l.id]||0)<5).sort((a,b)=>(S.box[a.id]||0)-(S.box[b.id]||0));
 
 const LESSONS=[...G.map(c=>({id:c.id,dom:c.dom,name:c.name,f:c.f})),...H.map(h=>({id:'h_'+h.id,dom:'Heroes',name:h.name,hero:h.id}))];
 const byId=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
-const pickN=(a,n,not=[])=>a.filter(x=>!not.includes(x)).sort(()=>Math.random()-.5).slice(0,n);
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const mk=(question,right,wrong,explanation)=>({question,options:[right,...wrong],answer:0,explanation});
-const cap=s=>s[0].toUpperCase()+s.slice(1);
+const namedItems=t=>ITEMS.filter(n=>t.includes(n));
+const namedHeroes=t=>H.filter(h=>new RegExp('\\b'+h.name+'\\b').test(t));
 
+// personalised order: game basics first (fewer for strong players), then the player's heroes, then the rest
+function path(){
+  const p=S.prof||{},strong=['ancient','immortal'].includes(p.rank);
+  const core=['souls','orbs','map','objectives','itemcats','tiers','boons','urn','midboss','patron'];
+  const pool=(p.pool||[]).map(h=>'h_'+h);
+  const fits=heroFits(p.role).map(h=>'h_'+h.id);
+  const order=strong?[...core.slice(0,4),...pool,...core.slice(4)]:[...core,...pool];
+  const rest=LESSONS.map(l=>l.id).filter(id=>!order.includes(id));
+  rest.sort((a,b)=>(fits.includes(b)-fits.includes(a)));
+  return [...order,...rest].map(id=>byId[id]).filter(Boolean);
+}
+const nextUp=()=>path().find(l=>!S.done[l.id]);
+
+// ---------- quiz generation ----------
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pickN=(a,n,not=[])=>shuf(a.filter(x=>!not.includes(x))).slice(0,n);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const mk=(question,right,wrong,explanation,img,optImgs)=>({question,options:[right,...wrong],answer:0,explanation,img,optImgs});
 function heroQ(h,t){
   const k=Math.floor(Math.random()*4),o=pickN(H,3,[h]);
-  if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`);
-  if(t===1)return mk(`What does ${h.name}'s ${h.ab[k][0]} do?`,cap(h.ab[k][1]),o.map(x=>cap(rnd(x.ab)[1])),`**${h.ab[k][0]}**: ${h.ab[k][1]}.`);
-  return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`);
+  if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`,{src:`img/card/${h.id}.jpg`},[aimg(h.id,3),...o.map(x=>aimg(x.id,3))]);
+  if(t===1)return mk(`What does ${h.name}'s ${h.ab[k][0]} do?`,cap(h.ab[k][1]),o.map(x=>cap(rnd(x.ab)[1])),`**${h.ab[k][0]}**: ${h.ab[k][1]}.`,{src:aimg(h.id,k),round:1});
+  if(t===2){const i=Math.floor(Math.random()*4);return mk(`Whose ability is ${h.ab[i][0]}?`,h.name,o.map(x=>x.name),`**${h.ab[i][0]}** belongs to **${h.name}**: ${h.ab[i][1]}.`,{src:aimg(h.id,i),round:1},[`img/card/${h.id}.jpg`,...o.map(x=>`img/card/${x.id}.jpg`)])}
+  return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`,null,[`img/card/${h.id}.jpg`,...o.map(x=>`img/card/${x.id}.jpg`)]);
 }
 function itemQ(n,t){
-  const m=CAT_OF[n];
-  if(t===0)return mk(`What does ${n} cost?`,m.cost.toLocaleString()+' souls',TIERS.filter(x=>x!==m.cost).map(x=>x.toLocaleString()+' souls'),`${n} is a tier ${m.tier} ${m.c} item: ${m.cost.toLocaleString()} souls. Tiers go 800, 1,600, 3,200, 6,400.`);
-  if(t===1&&ID[n])return mk(`What does ${n} do?`,cap(ID[n]),pickN(Object.keys(ID),3,[n]).map(x=>cap(ID[x])),`**${n}**: ${ID[n]}.`);
-  return mk(`Which category is ${n} in?`,m.c,['Weapon','Vitality','Spirit','Movement'].filter(x=>x!==m.c).slice(0,3),`${n} is a ${m.c} item.`);
+  const m=CAT_OF[n],img={src:iimg(n)};
+  if(t===0)return mk(`What does ${n} cost?`,m.cost.toLocaleString()+' souls',TIERS.filter(x=>x!==m.cost).map(x=>x.toLocaleString()+' souls'),`${n} is a tier ${m.tier} ${m.c} item: ${m.cost.toLocaleString()} souls. Tiers go 800, 1,600, 3,200, 6,400.`,img);
+  if(t===1&&ID[n]){const same=ITEMS.filter(x=>x!==n&&ID[x]&&CAT_OF[x].c===m.c);return mk(`What does ${n} do?`,cap(ID[n]),pickN(same,3).map(x=>cap(ID[x])),`**${n}**: ${ID[n]}.`,img)}
+  if(t===2&&ID[n]){const o=pickN(ITEMS.filter(x=>ID[x]&&CAT_OF[x].c===m.c),3,[n]);return mk(`Which item: "${cap(ID[n])}"?`,n,o,`That's **${n}**, a tier ${m.tier} ${m.c} item.`,null,[iimg(n),...o.map(iimg)])}
+  return mk(`Which category is ${n} in?`,m.c,['Weapon','Vitality','Spirit'].filter(x=>x!==m.c).concat(['Movement']).slice(0,3),`${n} is a ${m.c} item.`,img);
 }
 function questions(l){
-  if(l.hero){const h=HB[l.hero];return [0,1,2].map(t=>heroQ(h,t))}
-  const named=Object.keys(CAT_OF).filter(n=>l.f.includes(n));
-  const qs=P.filter(p=>p[0]===l.dom).map(p=>({question:p[2],options:p[3],answer:p[4],explanation:'',rel:true}));
+  if(l.hero){const h=HB[l.hero];return shuf([0,1,2,3]).slice(0,3).map(t=>heroQ(h,t))}
+  const named=namedItems(l.f);
+  const ps=P.filter(p=>p[0]===l.dom).map(p=>({question:p[2],options:p[3],answer:p[4],explanation:''}));
   const out=[];
-  const fromP=qs.filter(q=>q.question.toLowerCase().split(' ').some(w=>w.length>5&&l.f.toLowerCase().includes(w)));
+  const fromP=ps.filter(q=>q.question.toLowerCase().split(/\W+/).some(w=>w.length>5&&l.f.toLowerCase().includes(w)));
   if(fromP.length)out.push(rnd(fromP));
-  const pool=named.length?named:Object.keys(CAT_OF);
-  while(out.length<3)out.push(itemQ(rnd(pool),out.length%3));
+  const pool=named.length?named:ITEMS;
+  let t=0;while(out.length<3)out.push(itemQ(rnd(pool),(t++)%4));
   return out;
 }
 
+// ---------- views ----------
+const show=v=>{$('home').classList.toggle('hide',v!=='home');$('view').classList.toggle('hide',v==='home');if(!location.hash.includes('quiz'))scrollTo(0,0)};
+const pips=n=>`<span class="pips">${[0,1,2].map(i=>`<i class="${i<(n||0)?'on':''}"></i>`).join('')}</span>`;
+function lcard(l){
+  const s=S.done[l.id],due=isDue(l.id)&&s!==undefined;let th;
+  if(l.hero)th=`<img src="img/art/${l.hero}.jpg" alt="" loading="lazy" style="object-position:center 20%">`;
+  else if(GTHUMB[l.id])th=`<img src="${GTHUMB[l.id]}" alt="" loading="lazy">`;
+  else{const ni=namedItems(l.f).slice(0,3);th=ni.length?`<div class="icons">${ni.map(n=>`<img src="${iimg(n)}" alt="" loading="lazy">`).join('')}</div>`:`<div class="glyph">${GLYPH[l.id]||'◆'}</div>`}
+  return `<button class="lc" data-go="#/lesson/${l.id}"><div class="th">${th}${due?'<span class="tag due">Review</span>':s===undefined?'':''}</div><div class="bd"><span class="nm">${esc(l.name)}</span><span class="meta"><span>${s===undefined?'New · 2 min':s+'/3 correct'}</span>${pips(s)}</span></div></button>`;
+}
+function hcard(h,extra=''){
+  const s=S.done['h_'+h.id],mine=(S.prof?.pool||[]).includes(h.id);
+  return `<button class="hc ${s!==undefined?'done':''} ${extra}" data-go="#/lesson/h_${h.id}" data-h="${h.id}"><img src="img/card/${h.id}.jpg" alt="" loading="lazy">${mine?'<span class="star">Main</span>':''}${s!==undefined?'<span class="ok">✓</span>':''}<div class="nm">${esc(h.name)}</div><small>${esc(h.role)} · ${esc(h.style)}</small></button>`;
+}
+
 function home(){
-  $('view').classList.add('hide');$('home').classList.remove('hide');
-  const dom=d=>{const ls=LESSONS.filter(l=>l.dom===d);const n=ls.filter(l=>S.done[l.id]).length;
-    if(d==='Heroes')return `<div class="dom"><h3>Heroes</h3><p>${DOMS[d]} ${n}/${ls.length} done.</p><div class="roster">${ls.map(l=>{const h=HB[l.hero];return `<button class="hb ${S.done[l.id]?'done':''}" data-l="${l.id}">${esc(h.name)}<small>${esc(h.role)} · ${esc(h.style)}</small></button>`}).join('')}</div></div>`;
-    return `<div class="dom"><h3>${d}</h3><p>${DOMS[d]}</p>${ls.map(l=>{const s=S.done[l.id];return `<button class="row" data-l="${l.id}"><span>${esc(l.name)}</span><span class="bar"><i style="width:${s?100:0}%"></i></span><span class="st ${s?'m':''}">${s?s+'/3':'New'}</span></button>`}).join('')}</div>`};
-  $('topics').innerHTML=`<h2>Lessons</h2><p class="sub">Each lesson is one idea, a Dota comparison and three quick questions. About two minutes each.</p>${['Game','Items','Builds','Heroes'].map(dom).join('')}`;
+  show('home');
+  const total=LESSONS.length,doneN=LESSONS.filter(l=>S.done[l.id]!==undefined).length,pct=Math.round(doneN/total*100);
+  const nx=nextUp(),due=dueList();
+  const pool=(S.prof?.pool||[]);
+  const panel=S.prof?`<div class="wrap path"><div class="pcard rise"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div><span class="eyebrow">Your path · ${esc(ROLES[S.prof.role]?.t||'')} player</span><h3>${nx?'Next: '+esc(nx.name):'Every lesson done'}</h3><p>${doneN} of ${total} lessons done${due.length?` · ${due.length} due for review`:''}</p>${pool.length?`<div class="mini">${pool.map(h=>`<img src="img/card/${h}.jpg" alt="${esc(HB[h].name)}">`).join('')}</div>`:''}</div><div class="pacts">${due.length?`<button class="sec2" data-go="#/review">Review ${due.length}</button>`:''}${nx?`<button class="pri" data-go="#/lesson/${nx.id}">Continue</button>`:''}</div></div></div>`:'';
+  const dom=d=>{const ls=LESSONS.filter(l=>l.dom===d);return `<section class="sec wrap" id="d-${d}"><div class="shead"><div><span class="eyebrow">${ls.filter(l=>S.done[l.id]!==undefined).length}/${ls.length} done</span><h2>${DOMS[d][0]}</h2><p>${DOMS[d][1]}</p></div></div><div class="lgrid">${ls.map(lcard).join('')}</div></section>`};
+  const feat=pool.length?pool.slice(0,3):['haze','infernus','abrams'];
+  $('home').innerHTML=`
+<section class="hero"><div class="wrap hgrid">
+<div class="rise">
+<span class="eyebrow">Free Deadlock trainer</span>
+<h1 style="margin-top:10px">Deadlock, taught to <em>Dota players.</em></h1>
+<p class="lead">You already know last hits, wave control and item timings. Soul Gym skips all that and teaches what's actually different, with a Dota comparison for every idea.</p>
+<div class="btns">${S.prof?`<button class="go" data-go="${nx?'#/lesson/'+nx.id:'#/heroes'}">Continue learning</button><button class="sec2" data-go="#/start">Retake setup</button>`:`<button class="go" data-go="#/start">Build my learning path</button><button class="sec2" data-go="#lessons">Browse lessons</button>`}</div>
+<div class="stats"><div><b>44</b>heroes</div><div><b>173</b>items</div><div><b>24</b>core lessons</div><div><b>2 min</b>per lesson</div></div>
+</div>
+<div class="fan" aria-hidden="true">${feat.map(h=>`<figure><img src="img/art/${h}.jpg" alt=""><figcaption>${esc(HB[h].name)}</figcaption></figure>`).join('')}</div>
+</div></section>
+${panel}
+<div id="lessons"></div>
+${['Game','Items','Builds'].map(dom).join('')}
+<section class="sec wrap"><div class="shead"><div><span class="eyebrow">${H.filter(h=>S.done['h_'+h.id]!==undefined).length}/44 done</span><h2>Heroes</h2><p>${DOMS.Heroes[1]}</p></div><button class="sec2" data-go="#/heroes">All heroes →</button></div><div class="roster">${(pool.length?[...pool.map(id=>HB[id]),...H.filter(h=>!pool.includes(h.id))]:H).slice(0,12).map(h=>hcard(h)).join('')}</div></section>
+<section class="pro" id="pro"><div class="wrap prog2">
+<div><span class="eyebrow">Coming soon</span><h2 style="margin-top:8px">Soul Gym Pro</h2>
+<p>Everything above stays free. Pro adds:</p>
+<ul><li>Matchup drills: how to lane against each hero</li><li>Build trainer: pick items for a real scenario and get graded</li><li>An AI coach that answers your questions about your heroes</li><li>Patch-day updates within 48 hours of every Deadlock patch</li></ul>
+<form id="proF" action="KIT_FORM_ACTION" method="post" target="_blank"><input type="email" name="email_address" id="proE" placeholder="you@email.com" required aria-label="Email address"><button class="go">Get early access</button></form>
+<p class="msg hide" id="proM">You're on the list. Check your inbox to confirm.</p></div>
+<div class="proart"><img src="img/art/${pool[0]||'wraith'}.jpg" alt="" loading="lazy"></div>
+</div></section>
+<footer><div class="wrap">Soul Gym is a free fan project, not affiliated with or endorsed by Valve. Deadlock, its heroes, artwork and icons are trademarks and copyright of Valve Corporation. Facts checked 21 Dec 2026 against the 26 Nov 2026 gameplay update. Your progress is saved in this browser only.</div></footer>`;
+  $('proF').addEventListener('submit',e=>{
+    if($('proF').getAttribute('action').startsWith('KIT_')){e.preventDefault();$('proM').textContent='Signups open very soon.';$('proM').classList.remove('hide');return}
+    setTimeout(()=>{$('proM').classList.remove('hide');$('proF').reset()},300);
+  });
   save();
 }
 
-let cur=null;
+function heroes(f='all'){
+  show('view');
+  const pool=S.prof?.pool||[];
+  const F={all:['All',()=>true],mine:['My heroes',h=>pool.includes(h.id)],Melee:['Melee',h=>h.role==='Melee'],Assassin:['Assassin',h=>h.role==='Assassin'],Ranged:['Ranged',h=>h.role==='Ranged'],'Spirit damage':['Spirit damage',h=>h.role==='Spirit damage'],Support:['Support',h=>h.role==='Support'],todo:['Not done yet',h=>S.done['h_'+h.id]===undefined]};
+  if(!pool.length)delete F.mine;
+  $('view').innerHTML=`<div class="shead"><div><span class="eyebrow">${H.filter(h=>S.done['h_'+h.id]!==undefined).length}/44 done</span><h2 class="title" style="margin:6px 0 0">Heroes</h2><p>Tap a hero for their kit, in-game numbers and a 3-question drill.</p></div></div>
+<div class="tabs">${Object.entries(F).map(([k,v])=>`<button class="${k===f?'on':''}" data-hf="${esc(k)}">${v[0]}</button>`).join('')}</div>
+<div class="roster rise">${H.filter(F[f]?.[1]||F.all[1]).map(h=>hcard(h)).join('')||'<p class="muted">Nothing here yet.</p>'}</div>`;
+}
+
+function items(q=''){
+  show('view');
+  const ql=q.toLowerCase();
+  const match=n=>!ql||n.toLowerCase().includes(ql)||(ID[n]||'').toLowerCase().includes(ql);
+  const pool=new Set((S.prof?.pool||[]).flatMap(h=>HB[h].items));
+  $('view').innerHTML=`<div class="shead"><div><span class="eyebrow">173 items · 4 tiers</span><h2 class="title" style="margin:6px 0 0">The shop</h2><p>Every item with its real in-game text. Prices are flat by tier: 800, 1,600, 3,200 and 6,400 souls.${pool.size?' A green dot marks early picks for your heroes.':''}</p></div><input class="search" id="isearch" type="search" placeholder="Search items or effects" value="${esc(q)}" aria-label="Search items"></div>
+<div class="shop">${Object.entries(IT).map(([c,ts])=>{const rows=ts.map((l,t)=>[t,l.filter(match)]).filter(r=>r[1].length);if(!rows.length)return '';return `<div class="cat bg-${c}"><h3>${c}</h3>${rows.map(([t,l])=>`<div class="tier"><div class="tl">Tier ${t+1}<b>${TIERS[t].toLocaleString()}</b></div><div class="icons">${l.map(n=>`<button class="it ${pool.has(n)?'mine':''}" data-item="${esc(n)}" title="${esc(n)}" aria-label="${esc(n)}"><img src="${iimg(n)}" alt="" loading="lazy"></button>`).join('')}</div></div>`).join('')}</div>`}).join('')||'<p class="muted">No items match.</p>'}</div>`;
+  const s=$('isearch');s.oninput=()=>{const v=s.value,pos=s.selectionStart;items(v);const n=$('isearch');n.focus();n.setSelectionRange(pos,pos)};
+}
+function itemDlg(n){
+  const m=CAT_OF[n],d=DET.items?.[n],users=H.filter(h=>h.items.includes(n));
+  $('dlg').innerHTML=`<div class="dlg bg-${m.c}" style="position:relative"><button class="x" data-close aria-label="Close">✕</button><div class="dh"><img src="${iimg(n)}" alt=""><div><span class="eyebrow c-${m.c}">${m.c} · Tier ${m.tier}</span><h3>${esc(n)}</h3><span class="muted">${m.cost.toLocaleString()} souls</span></div></div>
+<p style="margin:16px 0 8px">${d?d.text.map(gtxt).join('<br>'):esc(cap(ID[n]||''))}</p>${d?.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}
+${users.length?`<p class="muted" style="font-size:14px;margin:14px 0 6px">Early pick for</p><div class="mini">${users.map(h=>`<img src="img/card/${h.id}.jpg" alt="${esc(h.name)}" title="${esc(h.name)}">`).join('')}</div>`:''}
+<div class="acts"><button class="pri" data-qi="${esc(n)}">Quiz me on this</button></div></div>`;
+  $('dlg').showModal();
+}
+
+let cur=null,pendRev=false;
 function lesson(id){
   const l=byId[id];if(!l)return home();
-  $('home').classList.add('hide');$('view').classList.remove('hide');scrollTo(0,0);
+  show('view');
   let body;
   if(l.hero){const h=HB[l.hero];
-    body=`<p class="fact">${esc(h.blurb)} ${esc(h.role)} hero, usually built ${h.style==='Gun'?'around Weapon items':h.style==='Spirit'?'around Spirit items':'as a hybrid of Weapon and Spirit items'}.</p>
-<ul class="abil">${h.ab.map((a,i)=>`<li><b>${i+1}${i===3?' (ultimate)':''}. ${esc(a[0])}</b>: ${esc(a[1])}</li>`).join('')}</ul>
-<p class="fact">Common early picks: ${h.items.map(esc).join(', ')}.</p>`;
+    const build=h.style==='Gun'?'around Weapon items':h.style==='Spirit'?'around Spirit items':'as a hybrid of Weapon and Spirit items';
+    body=`<div class="banner rise"><img class="art" src="img/art/${h.id}.jpg" alt=""><div class="in"><span class="eyebrow">Hero lesson</span><h1>${esc(h.name)}</h1><p>${esc(h.blurb)} Usually built ${build}.</p><div class="chips"><span class="chip">${esc(h.role)}</span><span class="chip">${esc(h.style)} build</span></div></div></div>
+<h3 class="sub">Abilities</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Tap an ability for its in-game numbers and upgrades.</p>
+<div class="abil">${h.ab.map((a,i)=>{const d=DET.abilities?.[h.id+(i+1)];return `<details class="ab"><summary><img src="${aimg(h.id,i)}" alt=""><div><span class="k">${i===3?'Ultimate':'Ability '+(i+1)}</span><div class="n">${esc(a[0])}</div><div class="d">${esc(cap(a[1]))}</div></div><span class="chev">▾</span></summary><div class="more">${d?`<p>${d.text.map(gtxt).join('<br>')}</p>${d.stats?.length?`<div class="kv">${d.stats.map(s=>`<span>${esc(s[0])} <b>${esc(s[1])}</b></span>`).join('')}</div>`:''}${d.up?.length?`<div class="ups">${d.up.map((u,k)=>`<div><i>${['1','2','3'][k]||k+1}</i><span>${gtxt(u)}</span></div>`).join('')}</div>`:''}`:'<p class="muted">Details loading…</p>'}</div></details>`}).join('')}</div>
+<h3 class="sub">Common early items</h3><div class="irow">${h.items.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m?.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m?m.cost.toLocaleString()+' · '+m.c:''}</small></span></button>`}).join('')}</div>`;
   }else{
-    body=`<p class="fact">${esc(l.f)}</p>${DOTA[l.id]?`<div class="dota"><b>In Dota terms</b>${esc(DOTA[l.id])}</div>`:''}`;
+    const gi=GIMG[l.id],ni=namedItems(l.f),nh=namedHeroes(l.f);
+    body=`<span class="eyebrow">${esc(DOMS[l.dom][0])}</span><h1 class="title">${esc(l.name)}</h1>
+${gi?`<div class="gal rise">${gi.map(([s,c])=>`<figure><img src="${s}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:''}
+<p class="fact">${esc(l.f)}</p>${DOTA[l.id]?`<div class="dota"><b>In Dota terms</b>${esc(DOTA[l.id])}</div>`:''}
+${ni.length?`<h3 class="sub">Items in this lesson</h3><div class="irow">${ni.map(n=>{const m=CAT_OF[n];return `<button class="ib bg-${m.c}" data-item="${esc(n)}"><img src="${iimg(n)}" alt=""><span>${esc(n)}<small>${m.cost.toLocaleString()} · ${m.c}</small></span></button>`}).join('')}</div>`:''}
+${nh.length?`<h3 class="sub">Heroes in this lesson</h3><div class="roster">${nh.map(h=>hcard(h)).join('')}</div>`:''}`;
   }
-  cur={l,qs:questions(l),i:0,ok:0};
-  $('view').innerHTML=`<button class="back" data-a="home">← All lessons</button><p class="prog">${esc(l.dom)}</p><h2>${esc(l.name)}</h2>${body}<div class="acts"><button class="pri" data-a="quiz">Test me (3 questions)</button></div><div id="quiz"></div>`;
+  cur={l,qs:questions(l),i:0,ok:0,res:[]};
+  $('view').innerHTML=`<button class="back" data-go="#/">← All lessons</button>${body}<div class="quiz" id="quiz"><div class="done-card"><span class="eyebrow">Drill</span><h3 style="font-size:26px;margin:8px 0">Lock it in: 3 questions</h3><p class="muted" style="margin:0 0 14px">Correct answers earn 50 souls. You'll see this lesson again in your review queue.</p><button class="pri" data-a="quiz">Start the drill</button></div></div>`;
+  if(pendRev){pendRev=false;cur.review=true;ask()}
 }
+function qbar(){return `<span class="qbar">${cur.qs.map((_,i)=>`<i class="${cur.res[i]===true?'ok':cur.res[i]===false?'no':i===cur.i?'cur':''}"></i>`).join('')}</span>`}
 function ask(){
   const q=cur.qs[cur.i];
-  const ord=q.options.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);cur.ord=ord;cur.answered=false;
-  $('quiz').innerHTML=`<p class="prog">Question ${cur.i+1} of ${cur.qs.length}</p><p class="q">${esc(q.question)}</p><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${k}">${esc(o.t)}</button>`).join('')}</div><div id="after"></div>`;
+  const ord=shuf(q.options.map((t,i)=>({t,i,img:q.optImgs?.[i]})));cur.ord=ord;cur.answered=false;
+  $('quiz').innerHTML=`<div class="qtop"><span class="prog">${cur.place?'PLACEMENT · ':''}QUESTION ${cur.i+1} OF ${cur.qs.length}</span>${cur.qs.length<=4?qbar():''}</div>${q.img?`<div class="qimg"><img class="${q.img.round?'round':''}" src="${q.img.src}" alt=""></div>`:''}<p class="q">${esc(q.question)}</p><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${k}">${o.img?`<img src="${o.img}" alt="">`:`<kbd>${k+1}</kbd>`}<span>${esc(o.t)}</span></button>`).join('')}</div><div id="after"></div>`;
   $('quiz').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function fly(el,txt){const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='xpfly';f.textContent=txt;f.style.left=(r.right-60)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function pick(k){
   if(cur.answered)return;cur.answered=true;
-  const q=cur.qs[cur.i],ok=cur.ord[k].i===q.answer;if(ok){cur.ok++;S.xp+=50}
+  const q=cur.qs[cur.i],ok=cur.ord[k].i===q.answer;cur.res[cur.i]=ok;
+  if(ok){cur.ok++;S.xp+=50;fly(document.querySelector(`[data-o="${k}"]`),'+50 souls')}
+  if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60)}
+  if(cur.place&&!ok)cur.miss[q.dom]=(cur.miss[q.dom]||0)+1;
   document.querySelectorAll('[data-o]').forEach(b=>{const o=cur.ord[+b.dataset.o];b.disabled=true;if(o.i===q.answer)b.classList.add('ok');else if(+b.dataset.o===k)b.classList.add('no')});
   const last=cur.i===cur.qs.length-1;
-  if(last&&!cur.place){S.done[cur.l.id]=Math.max(S.done[cur.l.id]||0,cur.ok);save()}
-  $('after').innerHTML=`<div class="fb"><b>${ok?'Correct.':'Not quite.'}</b> ${md(q.explanation||'The answer is '+q.options[q.answer]+'.')}</div><div class="acts">${last?`<button class="pri" data-a="next">Next lesson</button><button data-a="home">All lessons</button>`:`<button class="pri" data-a="more">Next question</button>`}</div>`;
+  save();
+  $('after').innerHTML=`<div class="fb"><b class="${ok?'g':'r'}">${ok?'Correct.':'Not quite.'}</b> ${md(q.explanation||'The answer is '+q.options[q.answer]+'.')}</div><div class="acts"><button class="pri" data-a="${last?(cur.place?'placed':'finish'):'more'}">${last?(cur.place?'See my path':'Finish'):'Next question'} <kbd>↵</kbd></button></div>`;
+  $('after').querySelector('.pri').focus({preventScroll:true});
 }
-function nextLesson(){const i=LESSONS.indexOf(cur.l);const n=LESSONS.slice(i+1).find(l=>!S.done[l.id])||LESSONS.find(l=>!S.done[l.id]);n?lesson(n.id):home()}
+function finish(){
+  const id=cur.l.id,ok=cur.ok;
+  S.done[id]=Math.max(S.done[id]||0,ok);
+  const b=S.box[id]||0;S.box[id]=ok===3?Math.min(b+1,5):ok===2?Math.max(b,1):0;S.seen[id]=Date.now();
+  save();
+  const nx=cur.review?dueList().find(l=>l.id!==id):nextUp();
+  const days=INT[S.box[id]];
+  $('quiz').innerHTML=`<div class="done-card rise"><span class="eyebrow">${esc(cur.l.name)}</span><div class="big">${ok}/3</div><h3>${ok===3?'Locked in':ok===2?'Nearly there':'Worth another look'}</h3><p class="muted">${ok===3?`Back in your review queue in ${days} day${days>1?'s':''}.`:ok===2?`We'll check this again in ${days} day.`:'This one is due for review right away.'}</p><div class="acts" style="justify-content:center">${nx?(cur.review?`<button class="pri" data-a="rev">Next review: ${esc(nx.name)}</button>`:`<button class="pri" data-go="#/lesson/${nx.id}">Next: ${esc(nx.name)}</button>`):''}${ok<3?`<button class="sec2" data-a="retry">Try again</button>`:''}<button class="sec2" data-go="#/">Home</button></div></div>`;
+}
 
+function review(){
+  show('view');
+  const due=dueList(),seen=LESSONS.filter(l=>S.seen[l.id]!==undefined);
+  const weak=seen.filter(l=>(S.done[l.id]||0)<3);
+  $('view').innerHTML=`<span class="eyebrow">Spaced review</span><h2 class="title">Review</h2><p class="fact muted">Lessons come back on a schedule: straight away if you missed questions, then after 1, 3, 7, 16 and 35 days as you keep getting them right. A few minutes a day keeps everything fresh.</p>
+${due.length?`<div class="acts"><button class="pri" data-a="rev">Start review (${due.length} due)</button></div><h3 class="sub">Due now</h3><div class="lgrid">${due.map(lcard).join('')}</div>`:`<div class="dota"><b>All caught up</b>${seen.length?'Nothing is due right now. Learn something new and it joins the queue.':'Finish a lesson drill and it joins your review queue.'}</div><div class="acts"><button class="pri" data-go="#/${nextUp()?'lesson/'+nextUp().id:''}">Learn something new</button></div>`}
+${weak.length?`<h3 class="sub">Shaky (under 3/3)</h3><div class="lgrid">${weak.map(lcard).join('')}</div>`:''}`;
+}
+
+// ---------- onboarding ----------
+let OB={step:0,role:null,rank:null,pool:[]};
+function start(){
+  show('view');
+  if(OB.step===0&&S.prof){OB.role=S.prof.role;OB.rank=S.prof.rank;OB.pool=[...(S.prof.pool||[])]}
+  const st=`<div class="steps">${[0,1,2].map(i=>`<i class="${i<=OB.step?'on':''}"></i>`).join('')}</div>`;
+  let inner;
+  if(OB.step===0)inner=`<span class="eyebrow">Step 1 of 3</span><h2 class="title">What do you play in Dota?</h2><p class="muted">We'll suggest heroes that feel familiar.</p><div class="choice">${Object.entries(ROLES).map(([k,r])=>`<button class="ch ${OB.role===k?'on':''}" data-role="${k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`;
+  else if(OB.step===1)inner=`<span class="eyebrow">Step 2 of 3</span><h2 class="title">How good are you at Dota?</h2><p class="muted">Stronger players skip ahead to heroes sooner.</p><div class="choice">${RANKS.map(([k,t,d])=>`<button class="ch ${OB.rank===k?'on':''}" data-rank="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
+  else{const fits=heroFits(OB.role).map(h=>h.id);
+    inner=`<span class="eyebrow">Step 3 of 3</span><h2 class="title">Pick up to 3 heroes to main</h2><p class="muted">Suggested for a ${esc(ROLES[OB.role]?.t||'')} player: ${esc(ROLES[OB.role]?.dl||'')}. They go to the front of your path. You can change this later.</p><div class="roster">${[...H.filter(h=>fits.includes(h.id)),...H.filter(h=>!fits.includes(h.id))].map(h=>`<button class="hc pick ${OB.pool.includes(h.id)?'on':''}" data-pk="${h.id}">${fits.includes(h.id)&&OB.role!=='any'?'<span class="star">Fits you</span>':''}<img src="img/card/${h.id}.jpg" alt="" loading="lazy"><div class="nm">${esc(h.name)}</div><small>${esc(h.role)} · ${esc(h.style)}</small></button>`).join('')}</div>`}
+  const can=OB.step===0?OB.role:OB.step===1?OB.rank:true;
+  $('view').innerHTML=`<div class="ob rise"><button class="back" data-a="${OB.step?'obback':'home'}">← Back</button>${st}${inner}<div class="sticky"><span class="muted" style="font-size:14px">${OB.step===2?OB.pool.length+'/3 picked':''}</span><button class="pri" data-a="obnext" ${can?'':'disabled style="opacity:.4"'}>${OB.step===2?(OB.pool.length?'Next: placement test':'Skip, take placement test'):'Next'}</button></div></div>`;
+}
 function placement(){
-  $('home').classList.add('hide');$('view').classList.remove('hide');scrollTo(0,0);
-  cur={l:{id:'_place',dom:'Placement',name:'Placement test'},qs:P.map(p=>({question:p[2],options:p[3],answer:p[4],explanation:'',dom:p[0]})),i:0,ok:0,place:true,miss:{}};
-  $('view').innerHTML=`<button class="back" data-a="home">← Back</button><h2>Placement test</h2><p class="fact">12 questions across the game, items, heroes and builds. Guess freely: it just tells us where to start you.</p><div id="quiz"></div>`;
+  show('view');
+  cur={l:{id:'_place',name:'Placement'},qs:P.map(p=>({question:p[2],options:p[3],answer:p[4],explanation:'',dom:p[0]})),i:0,ok:0,place:true,miss:{},res:[]};
+  $('view').innerHTML=`<div class="ob"><button class="back" data-go="#/">← Skip for now</button><span class="eyebrow" style="display:block;margin-top:8px">Last step</span><h2 class="title">Placement test</h2><p class="muted">12 quick questions on the game, items, heroes and builds. Guess freely: it only decides where your path starts.</p><div class="quiz" id="quiz"></div></div>`;
   ask();
 }
 function placeDone(){
   const weak=Object.entries(cur.miss).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  S.placed=true;save();
-  const start=LESSONS.find(l=>l.dom===(weak[0]||'Game')&&!S.done[l.id])||LESSONS[0];
-  $('quiz').innerHTML=`<div class="fb"><b>You scored ${cur.ok}/12.</b> ${weak.length?`Your weakest area is ${esc(weak[0])}, so start there.`:'Perfect score. Jump into the heroes.'}</div><div class="acts"><button class="pri" data-l="${start.id}">Start: ${esc(start.name)}</button><button data-a="home">See all lessons</button></div>`;
+  S.placed=true;S.prof.weak=weak[0]||null;save();
+  const nx=(weak[0]&&path().find(l=>l.dom===weak[0]&&!S.done[l.id]))||nextUp();
+  $('quiz').innerHTML=`<div class="done-card rise"><span class="eyebrow">Placement</span><div class="big">${cur.ok}/12</div><h3>Your path is ready</h3><p class="muted">${weak.length?`Your weakest area was ${esc(DOMS[weak[0]]?.[0]||weak[0]).toLowerCase()}, so we'll start there.`:'Perfect score. Straight into your heroes.'}</p><div class="acts" style="justify-content:center"><button class="pri" data-go="#/lesson/${nx.id}">Start: ${esc(nx.name)}</button><button class="sec2" data-go="#/">See my path</button></div></div>`;
 }
 
+// ---------- routing & events ----------
+function route(){
+  const h=location.hash.slice(2);
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(h.split('/')[0]||'')&&!h.startsWith('lesson')));
+  if(h.startsWith('lesson/'))return lesson(h.slice(7));
+  if(h==='heroes')return heroes();
+  if(h==='items')return items();
+  if(h==='review')return review();
+  if(h==='start'){OB={step:0,role:null,rank:null,pool:[]};return start()}
+  if(h==='place')return placement();
+  return home();
+}
+addEventListener('hashchange',route);
+function go(href){if(href.startsWith('#/')){if(location.hash===href)route();else location.hash=href}else{const t=document.querySelector(href);t&&t.scrollIntoView({behavior:'smooth'})}}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.l)return lesson(b.dataset.l);
-  if(b.dataset.o!==undefined){
-    if(cur.place){if(cur.answered)return;const k=+b.dataset.o,q=cur.qs[cur.i];pick(k);if(cur.ord[k].i!==q.answer)cur.miss[q.dom]=(cur.miss[q.dom]||0)+1;
-      const last=cur.i===cur.qs.length-1;$('after').querySelector('.acts').innerHTML=last?'<button class="pri" data-a="placed">See my result</button>':'<button class="pri" data-a="more">Next question</button>';return}
-    return pick(+b.dataset.o);
-  }
+  if(b.closest('dialog')&&b.dataset.close!==undefined)return $('dlg').close();
+  if(b.dataset.pk){const id=b.dataset.pk;OB.pool=OB.pool.includes(id)?OB.pool.filter(x=>x!==id):[...OB.pool,id].slice(-3);return start()}
+  if(b.dataset.go)return go(b.dataset.go);
+  if(b.dataset.item)return itemDlg(b.dataset.item);
+  if(b.dataset.qi){const n=b.dataset.qi;$('dlg').close();show('view');cur={l:{id:'_item',name:n},qs:[0,1,3].map(t=>itemQ(n,t)),i:0,ok:0,res:[],free:true};$('view').innerHTML=`<button class="back" data-go="#/items">← The shop</button><span class="eyebrow" style="display:block;margin-top:8px">Item drill</span><h2 class="title">${esc(n)}</h2><div class="quiz" id="quiz"></div>`;return ask()}
+  if(b.dataset.hf)return heroes(b.dataset.hf);
+  if(b.dataset.role){OB.role=b.dataset.role;return start()}
+  if(b.dataset.rank){OB.rank=b.dataset.rank;return start()}
+  if(b.dataset.o!==undefined)return pick(+b.dataset.o);
   const a=b.dataset.a;
-  if(a==='home')return home();
+  if(a==='home')return go('#/');
   if(a==='quiz')return ask();
   if(a==='more'){cur.i++;return ask()}
-  if(a==='next')return nextLesson();
+  if(a==='finish'){if(cur.free){$('quiz').innerHTML=`<div class="done-card"><div class="big">${cur.ok}/3</div><div class="acts" style="justify-content:center"><button class="pri" data-go="#/items">Back to the shop</button></div></div>`;return}return finish()}
+  if(a==='retry'){const r=cur.review;lesson(cur.l.id);cur.review=r;return ask()}
   if(a==='placed')return placeDone();
+  if(a==='rev'){const d=dueList().filter(l=>!cur||l.id!==cur.l.id||!cur.review);if(!d.length)return go('#/review');pendRev=true;return go('#/lesson/'+d[0].id)}
+  if(a==='obback'){OB.step--;return start()}
+  if(a==='obnext'){if(OB.step<2){OB.step++;return start()}S.prof={role:OB.role,rank:OB.rank,pool:OB.pool};save();location.hash='#/place';return}
 });
-$('logo').onclick=home;
-$('goBtn').onclick=placement;
-$('skipBtn').onclick=()=>$('topics').scrollIntoView({behavior:'smooth'});
-$('proF').addEventListener('submit',e=>{
-  if($('proF').getAttribute('action').startsWith('KIT_')){e.preventDefault();$('proM').textContent='Signups open very soon.';$('proM').classList.remove('hide');return}
-  setTimeout(()=>{$('proM').classList.remove('hide');$('proF').reset()},300);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.addEventListener('keydown',e=>{
+  if(!cur||$('view').classList.contains('hide')||e.target.tagName==='INPUT'||$('dlg').open)return;
+  if(/^[1-4]$/.test(e.key)&&!cur.answered&&document.querySelector('[data-o]')){const b=document.querySelector(`[data-o="${+e.key-1}"]`);b&&b.click()}
 });
-home();
+route();
 }
 </script>
 </body>
