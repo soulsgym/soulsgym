@@ -1,4 +1,4 @@
-// Hourly freshness check for Souls Gym. Runs in GitHub Actions (Node 20+, no dependencies).
+// Daily freshness check for Souls Gym. Runs in GitHub Actions (Node 20+, no dependencies).
 // Sources, most official first:
 //   1. Valve's own patch posts on Steam (ISteamNews, Deadlock app 1422450, "patchnotes" tag)
 //   2. Valve's official changelog forum RSS (forums.playdeadlock.com)
