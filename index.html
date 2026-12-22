@@ -313,7 +313,7 @@ dialog::backdrop{background:rgba(8,9,12,.72)}
 <main id="view" class="view wrap hide"></main>
 <dialog id="dlg"></dialog>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -330,7 +330,7 @@ const iimg=n=>`img/item/${slug(n)}.webp`;
 const cimg=h=>`img/card/${h}.webp`;
 const aimg=(h,i)=>`img/ab/${h}${i+1}.webp`;
 let DET={abilities:{},items:{}};
-fetch("details.json?v=6").then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
+fetch("details.json?v=7").then(r=>r.json()).then(d=>{DET=d;if(location.hash.startsWith('#/lesson/h_')||location.hash.startsWith('#/item'))route()}).catch(()=>{});
 
 const DOMS={Game:['The match','Souls, lanes and objectives: how a game is actually won.'],Items:['The shop','Weapon, Vitality and Spirit: what to buy and why.'],Builds:['Builds','Which items suit which heroes, and how to counter.'],Heroes:['Heroes','All 44 heroes and their four abilities.']};
 const DOTA={
@@ -660,8 +660,8 @@ async function liveMeta(hid){
     }
     box.innerHTML=html+`<div id="builds"><p class="muted">Loading the most-favourited builds…</p></div>`;
     let builds=cacheGet('sg_b_'+hid,36e5);
-    if(!builds){builds=await apiJSON(`/v1/builds?hero_id=${me.id}&sort_by=weekly_favorites&sort_direction=desc&only_latest=true&build_language=English&limit=4`);builds=builds.map(b=>({name:b.hero_build.name,upd:b.hero_build.last_updated_timestamp,fav:b.num_weekly_favorites,cats:(b.hero_build.details?.mod_categories||[]).map(c=>({n:c.name,m:(c.mods||[]).map(m=>m.ability_id)}))}));cacheSet('sg_b_'+hid,builds)}
-    $('builds').innerHTML=builds.length?`<h3 class="sub" style="font-size:28px">Top builds this week</h3><p class="muted" style="margin:0 0 12px">The most-favourited ${esc(HB[hid].name)} builds in the in-game build browser this week. Search the name in game to import one.</p>${builds.map((b,k)=>`<details class="bld" ${k===0?'open':''}><summary><span class="bn">${esc(b.name)}</span><span class="bm">${b.fav!=null?`${b.fav.toLocaleString()} favourites this week`:''}${b.upd?`${b.fav!=null?', ':''}updated ${ago(b.upd)}`:''}</span></summary>${b.cats.filter(c=>c.m.length).map(c=>`<div class="bcat"><h5>${esc(c.n||'Items')}</h5><div class="icons">${c.m.map(id=>{const it=items[id],n=liveName(it);if(!it)return '';const m=CAT_OF[n];return `<button class="it ${m?'bg-'+m.c:''}" ${m?`data-item="${esc(n)}"`:''} title="${esc(n||'')}" aria-label="${esc(n||'')}"><img src="${esc(liveIcon(n,it))}" alt="" loading="lazy"></button>`}).join('')}</div></div>`).join('')}</details>`).join('')}`:'';
+    if(!builds){const q=d=>apiJSON(`/v1/builds?hero_id=${me.id}&sort_by=weekly_favorites&sort_direction=desc&only_latest=true&build_language=English&limit=4&min_unix_timestamp=${Math.floor(Date.now()/1000-d*86400)}`);builds=await q(45);if(builds.length<2)builds=await q(90);builds=builds.map(b=>({name:b.hero_build.name,upd:b.hero_build.last_updated_timestamp,fav:b.num_weekly_favorites,cats:(b.hero_build.details?.mod_categories||[]).map(c=>({n:c.name,m:(c.mods||[]).map(m=>m.ability_id)}))}));cacheSet('sg_b_'+hid,builds)}
+    $('builds').innerHTML=builds.length?`<h3 class="sub" style="font-size:28px">Top builds this week</h3><p class="muted" style="margin:0 0 12px">The most-favourited ${esc(HB[hid].name)} builds this week from the in-game build browser, counting only builds updated in the last few weeks. Search the name in game to import one.</p>${builds.map((b,k)=>`<details class="bld" ${k===0?'open':''}><summary><span class="bn">${esc(b.name)}</span><span class="bm">${b.fav!=null?`${b.fav.toLocaleString()} favourites this week`:''}${b.upd?`${b.fav!=null?', ':''}updated ${ago(b.upd)}`:''}</span></summary>${b.cats.filter(c=>c.m.length).map(c=>`<div class="bcat"><h5>${esc(c.n||'Items')}</h5><div class="icons">${c.m.map(id=>{const it=items[id],n=liveName(it);if(!it)return '';const m=CAT_OF[n];return `<button class="it ${m?'bg-'+m.c:''}" ${m?`data-item="${esc(n)}"`:''} title="${esc(n||'')}" aria-label="${esc(n||'')}"><img src="${esc(liveIcon(n,it))}" alt="" loading="lazy"></button>`}).join('')}</div></div>`).join('')}</details>`).join('')}`:'';
   }catch(e){box.innerHTML=`<h3 class="sub">The current meta</h3><p class="muted">Live build data couldn't load right now. Check your connection and reopen this hero.</p>`}
 }
 
