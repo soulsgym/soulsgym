@@ -422,8 +422,8 @@ const pickN=(a,n,not=[])=>shuf(a.filter(x=>!not.includes(x))).slice(0,n);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const mk=(question,right,wrong,explanation,img,optImgs)=>({question,options:[right,...wrong],answer:0,explanation,img,optImgs});
-function heroQ(h,t){
-  const k=Math.floor(Math.random()*4),o=pickN(H,3,[h]);
+function heroQ(h,t,ai){
+  const k=ai??Math.floor(Math.random()*4),o=pickN(H,3,[h]);
   if(t===0)return mk(`Which of these is ${h.name}'s ultimate?`,h.ab[3][0],o.map(x=>x.ab[3][0]),`**${h.ab[3][0]}**: ${h.ab[3][1]}.`,{src:cimg(h.id),por:1},[aimg(h.id,3),...o.map(x=>aimg(x.id,3))]);
   if(t===1)return mk(`What does ${h.name}'s ${h.ab[k][0]} do?`,cap(h.ab[k][1]),o.map(x=>cap(rnd(x.ab)[1])),`**${h.ab[k][0]}**: ${h.ab[k][1]}.`,{src:aimg(h.id,k),round:1});
   if(t===2){const i=Math.floor(Math.random()*4);return mk(`Whose ability is ${h.ab[i][0]}?`,h.name,o.map(x=>x.name),`**${h.ab[i][0]}** belongs to **${h.name}**: ${h.ab[i][1]}.`,{src:aimg(h.id,i),round:1},[cimg(h.id),...o.map(x=>cimg(x.id))])}
@@ -431,6 +431,12 @@ function heroQ(h,t){
   if(t===4&&ps){const oo=o.filter(x=>PS[x.id]);return mk(`Whose game plan is this? "${ps.plan}"`,h.name,oo.map(x=>x.name),`That's how **${h.name}** wins fights.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
   if(t===5&&ps){const right=rnd(ps.counter),wrong=pickN(NEUTRAL,3);return mk(`You're up against ${h.name}. Which item answers their kit best?`,right,wrong,`**${right}**. ${ps.why}`,{src:cimg(h.id),por:1},[iimg(right),...wrong.map(iimg)])}
   if(t===6&&ps?.dota){const [ab,dh,txt]=ps.dota.split('|'),oo=o.filter(x=>!(PS[x.id]?.dota||'').startsWith(ab+'|'));return mk(`Which hero has an ability that works like ${dh}'s ${ab}?`,h.name,oo.map(x=>x.name),`**${h.name}**. ${txt}.`,null,[cimg(h.id),...oo.map(x=>cimg(x.id))])}
+  const own=[0,1,2,3],abN=own.map(i=>h.ab[i][0]),abI=own.map(i=>aimg(h.id,i));
+  const ownQ=(q,i,ex)=>{const w=own.filter(j=>j!==i);return mk(q,abN[i],w.map(j=>abN[j]),ex,null,[abI[i],...w.map(j=>abI[j])])};
+  if(t===7){const i=k;return ownQ(`Which of ${h.name}'s abilities does this? "${cap(h.ab[i][1])}"`,i,`**${h.ab[i][0]}**: ${h.ab[i][1]}.`)}
+  if(t===8)return ownQ(`Which of ${h.name}'s four abilities is the ultimate?`,3,`**${h.ab[3][0]}** is the ultimate: ${h.ab[3][1]}.`);
+  if(t===9&&ps?.dota){const [ab,dh,txt]=ps.dota.split('|'),oth=shuf(H.filter(x=>x.id!==h.id&&PS[x.id]?.dota)).map(x=>PS[x.id].dota.split('|')).filter(d=>d[0]!==ab&&d[1]!==dh).slice(0,3);return mk(`One of ${h.name}'s abilities works like a Dota ability. Which one?`,`${dh}'s ${ab}`,oth.map(d=>`${d[1]}'s ${d[0]}`),txt+'.',{src:cimg(h.id),por:1})}
+  if(t===10&&ps){const right=rnd(ps.counter),pr=w=>/\b(she|her)\b/i.test(w)?'f':/\b(he|his|him)\b/i.test(w)?'m':/\b(it|its|they|their)\b/i.test(w)?'n':'',cand=shuf(H.filter(x=>x.id!==h.id&&PS[x.id]?.why&&PS[x.id].why!==ps.why&&!PS[x.id].counter.some(c=>ps.counter.includes(c)))).map(x=>PS[x.id].why),same=cand.filter(w=>pr(w)===pr(ps.why)),oth=(same.length>=3?same:[...same,...cand.filter(w=>!same.includes(w))]).slice(0,3);return mk(`Why is ${right} good against ${h.name}?`,ps.why,oth,`**${right}** works because: ${ps.why}`,{src:iimg(right)})}
   return mk(`Which hero is this? "${h.blurb}"`,h.name,o.map(x=>x.name),`That's **${h.name}**. Abilities: ${h.ab.map(a=>a[0]).join(', ')}.`,null,[cimg(h.id),...o.map(x=>cimg(x.id))]);
 }
 function itemQ(n,t){
@@ -451,7 +457,7 @@ function qpics(q,l){
   return q;
 }
 function questions(l){
-  if(l.hero){const h=HB[l.hero],ps=PS[h.id],play=[4,5].concat(ps?.dota?[6]:[]);return shuf([rnd(play),...shuf([0,1,2,3]).slice(0,2)]).map(t=>heroQ(h,t))}
+  if(l.hero){const h=HB[l.hero],ps=PS[h.id],play=(ps?[5,10]:[]).concat(ps?.dota?[9]:[]);const [i1,i2]=shuf([0,1,2,3]),ab=[[1,i1],[Math.random()<.5?7:8,i2]];if(!play.length)ab.push([7,shuf([0,1,2,3].filter(x=>x!==i1&&x!==i2))[0]]);return shuf([...(play.length?[[rnd(play)]]:[]),...ab]).map(([t,a])=>heroQ(h,t,a))}
   if(LQ[l.id]){const named=namedItems(l.f),own=shuf(LQ[l.id]).sort((a,b)=>(S.qs[a[0]]||0)-(S.qs[b[0]]||0)).map(([q,o,e])=>qpics({question:q,options:o,answer:0,explanation:e},l));
     return (l.dom==='Items'&&named.length)?[...own.slice(0,2),itemQ(rnd(named),Math.floor(Math.random()*3))]:own.slice(0,3)}
   const named=namedItems(l.f);
