@@ -1,20 +1,27 @@
 {
- "checked": 1797930401261,
+ "checked": 1798016390432,
  "sources": [
   "Valve patch notes on Steam",
   "Official Deadlock changelog forum",
   "Deadlock game files"
  ],
  "game": {
-  "build": 6916,
-  "built": 1797758358000
+  "build": 6947,
+  "built": 1798000397000
  },
  "patch": {
-  "title": "Street Brawl Hotfix - 12-19-2026",
-  "date": 1797742073000,
-  "url": "https://store.steampowered.com/news/app/1422450/view/1852363463743392"
+  "title": "The Broker Arrives for the Holidays...",
+  "date": 1797976474000,
+  "url": "https://store.steampowered.com/news/app/1422450/view/1852363463753014"
  },
  "patches": [
+  {
+   "id": "1852363463753014",
+   "title": "The Broker Arrives for the Holidays...",
+   "date": 1797976474000,
+   "url": "https://store.steampowered.com/news/app/1422450/view/1852363463753014",
+   "by": "simonne"
+  },
   {
    "id": "1852363463743392",
    "title": "Street Brawl Hotfix - 12-19-2026",
@@ -49,17 +56,18 @@
    "date": 1795713708000,
    "url": "https://store.steampowered.com/news/app/1422450/view/1850460852986472",
    "by": "IceFrog"
-  },
-  {
-   "id": "1848664643339845",
-   "title": "Minor Update - 11-04-2026",
-   "date": 1793854950000,
-   "url": "https://store.steampowered.com/news/app/1422450/view/1848664643339845",
-   "by": "IceFrog"
   }
  ],
  "content": {
-  "pending": [],
+  "pending": [
+   {
+    "id": "1852363463753014",
+    "title": "The Broker Arrives for the Holidays...",
+    "date": 1797976474000,
+    "url": "https://store.steampowered.com/news/app/1422450/view/1852363463753014",
+    "touches": []
+   }
+  ],
   "newHeroes": [],
   "newItems": [
    "Celestial Blessing",
@@ -78,7 +86,76 @@
    "Seraphim Wings",
    "Shadow Strike",
    "Shrink Ray",
-   "Unstable Concoction"
+   "Unstable Concoction",
+   "upgrade_advent_calendar",
+   "upgrade_boxing_day",
+   "upgrade_candy_cane_hook",
+   "upgrade_charity_kettle",
+   "upgrade_christmas_cracker",
+   "upgrade_christmas_miracle",
+   "upgrade_christmas_morning",
+   "upgrade_christmas_snare",
+   "upgrade_christmas_truce",
+   "upgrade_dash_away_all",
+   "upgrade_deep_freeze_rounds",
+   "upgrade_eight_maids_a_milking",
+   "upgrade_ghost_of_christmas_past",
+   "upgrade_ghost_of_christmas_present",
+   "upgrade_ghost_of_christmas_yet_to_come",
+   "upgrade_gift_exchange",
+   "upgrade_gift_of_the_magi",
+   "upgrade_gingerbread_man",
+   "upgrade_hand_warmers",
+   "upgrade_home_for_christmas",
+   "upgrade_icicle_drop",
+   "upgrade_icicle_rounds",
+   "upgrade_jack_in_the_box",
+   "upgrade_jolly_old_elf",
+   "upgrade_krampusnacht",
+   "upgrade_letter_to_santa",
+   "upgrade_long_winters_nap",
+   "upgrade_lump_of_coal",
+   "upgrade_mistletoe",
+   "upgrade_naughty_list",
+   "upgrade_new_years_countdown",
+   "upgrade_no_peeking",
+   "upgrade_north_wind",
+   "upgrade_not_a_snowman",
+   "upgrade_nutcracker",
+   "upgrade_peppermint",
+   "upgrade_popgun",
+   "upgrade_return_to_sender",
+   "upgrade_rolling_snowball",
+   "upgrade_santas_sleigh",
+   "upgrade_santas_suit",
+   "upgrade_santas_workshop",
+   "upgrade_scrooges_ledger",
+   "upgrade_second_helpings",
+   "upgrade_secret_santa",
+   "upgrade_shake_the_globe",
+   "upgrade_six_geese_a_laying",
+   "upgrade_six_geese_a_laying_hatched",
+   "upgrade_sleigh_bell",
+   "upgrade_snow_angel",
+   "upgrade_snow_boots",
+   "upgrade_snow_day",
+   "upgrade_snow_shovel",
+   "upgrade_snowblind",
+   "upgrade_spiked_eggnog",
+   "upgrade_star_of_wonder",
+   "upgrade_static_sweater",
+   "upgrade_stocking_stuffer",
+   "upgrade_stroke_of_midnight",
+   "upgrade_sugar_cookie",
+   "upgrade_to_all_a_good_night",
+   "upgrade_two_turtle_doves",
+   "upgrade_ugly_sweater",
+   "upgrade_warm_mittens",
+   "upgrade_white_elephant",
+   "upgrade_white_elephant_gift",
+   "upgrade_wind_up_toy",
+   "upgrade_wish_you_were_here",
+   "upgrade_yule_log"
   ],
   "goneItems": [],
   "reviewed": {
