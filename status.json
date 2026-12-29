@@ -1,5 +1,5 @@
 {
- "checked": 1798449379891,
+ "checked": 1798535244585,
  "sources": [
   "Valve patch notes on Steam",
   "Official Deadlock changelog forum",
@@ -163,5 +163,7 @@
    "date": 1797742073000
   }
  },
- "errors": []
+ "errors": [
+  "https://forums.playdeadlock.com/forums/changelog.10/index.rss: HTTP 403"
+ ]
 }
