@@ -1,13 +1,13 @@
 {
- "checked": 1798707540680,
+ "checked": 1798793962589,
  "sources": [
   "Valve patch notes on Steam",
   "Official Deadlock changelog forum",
   "Deadlock game files"
  ],
  "game": {
-  "build": 6965,
-  "built": 1798232861000
+  "build": 6968,
+  "built": 1798679356000
  },
  "patch": {
   "title": "The Broker Arrives for the Holidays...",
